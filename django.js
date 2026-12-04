@@ -1,4 +1,4 @@
-window.DJANGO_CHAPTERS={"1":["クラス設計・継承",1],"2":["Excel取込",1],"3":["バリデーション",1],"4":["検索・コンボボックス",1],"5":["DB更新・トランザクション",1],"6":["性能・Excel出力",1],"7":["テスト・デバッグ",1]};
+window.DJANGO_CHAPTERS={"1":["クラス設計・継承",1],"2":["Excel取込",1],"3":["バリデーション",1],"4":["検索・コンボボックス",1],"5":["DB更新・トランザクション",1],"6":["性能・Excel出力",1],"7":["テスト・デバッグ",1],"8":["openpyxl・Excelの内部データ",1],"9":["総合改修・サービス設計",1]};
 window.DJANGO_QUESTIONS=[
  {
   "id": "d1",
@@ -542,6 +542,499 @@ window.DJANGO_QUESTIONS=[
   ],
   "explain": "logger.exceptionは例外処理中にトレースバックを付ける。個人情報やファイル内容をそのままログに出さない。",
   "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d35",
+  "chapter": 8,
+  "title": "シート名で取得",
+  "code": "wb = load_workbook(file)\nws = _____",
+  "answer": "wb['予約一覧']",
+  "choices": [
+   "wb['予約一覧']",
+   "wb.active()",
+   "wb.sheet('予約一覧')",
+   "wb.sheets[0]"
+  ],
+  "explain": "シート名でアクセスできる。存在しない場合はKeyError。",
+  "prompt": "予約一覧シートを取得する。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d36",
+  "chapter": 8,
+  "title": "シートの非表示状態",
+  "code": "for ws in wb.worksheets:\n    print(ws.title, ws._____)",
+  "answer": "sheet_state",
+  "choices": [
+   "sheet_state",
+   "visible",
+   "hidden",
+   "state()"
+  ],
+  "explain": "sheet_stateはvisible、hidden、veryHiddenのいずれか。",
+  "prompt": "隠しシートも含めて状態を調べたい。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d37",
+  "chapter": 8,
+  "title": "セルの内部値と書式",
+  "code": "cell = ws['B2']\nprint(cell.value, cell._____)",
+  "answer": "number_format",
+  "choices": [
+   "number_format",
+   "style_name",
+   "display_value",
+   "format()"
+  ],
+  "explain": "valueとnumber_formatを分けて見る。Excelの見た目と内部値が異なることがある。",
+  "prompt": "年月の表示形式が異なる不具合を調べる。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d38",
+  "chapter": 8,
+  "title": "数式の確認",
+  "code": "wb = load_workbook(file, _____)\nprint(wb.active['A1'].value)",
+  "answer": "data_only=False",
+  "choices": [
+   "data_only=False",
+   "data_only=True",
+   "read_only=False, data_only=True",
+   "formula=False"
+  ],
+  "explain": "data_only=Falseは数式文字列を読み取る。",
+  "prompt": "数式そのものを確認する。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d39",
+  "chapter": 8,
+  "title": "保存済みの計算結果",
+  "code": "wb = load_workbook(file, _____)",
+  "answer": "data_only=True",
+  "choices": [
+   "data_only=True",
+   "data_only=False",
+   "calculate=True",
+   "formula=True"
+  ],
+  "explain": "数式を再計算するのではなく、保存済みの計算値を取得する。結果がないとNoneになる場合がある。",
+  "prompt": "Excelの数式計算結果を取得する設定は？",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d40",
+  "chapter": 8,
+  "title": "Excelの内部型",
+  "code": "cell = ws['B2']\nprint(cell.value, type(cell.value), cell._____)",
+  "answer": "data_type",
+  "choices": [
+   "data_type",
+   "value_type",
+   "python_type",
+   "dtype"
+  ],
+  "explain": "data_typeでopenpyxlのセル型を調べられる。valueのPython型も確認する。",
+  "prompt": "数値・日付・文字列の混在を調査する。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d41",
+  "chapter": 8,
+  "title": "年月の正規化",
+  "code": "from datetime import datetime\nv = datetime(2026, 12, 20, 8, 0)\nprint(v.date().replace(day=1))",
+  "answer": "2026-12-01",
+  "choices": [
+   "2026-12-01",
+   "2026-12-20",
+   "2026-12-01 08:00:00",
+   "2026/12"
+  ],
+  "explain": "月初dateに正規化すれば月単位の検索や更新に利用できる。",
+  "prompt": "実行結果は？",
+  "kind": "knowledge",
+  "alts": []
+ },
+ {
+  "id": "d42",
+  "chapter": 8,
+  "title": "Excel日付シリアル",
+  "code": "from openpyxl.utils.datetime import from_excel\nvalue = from_excel(serial, _____)",
+  "answer": "epoch=wb.epoch",
+  "choices": [
+   "epoch=wb.epoch",
+   "epoch=ws.epoch",
+   "format=cell.number_format",
+   "base=1900"
+  ],
+  "explain": "ブックの1900/1904日付システムを考慮する。日付書式付きセルは既に変換済みの場合もある。",
+  "prompt": "生のシリアル値を変換する。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d43",
+  "chapter": 8,
+  "title": "ヘッダーの検証",
+  "code": "expected = ('予約番号', '開始日', '終了日')\nactual = next(ws.iter_rows(max_row=1, values_only=True))\nif _____:\n    raise ValueError('列が不正')",
+  "answer": "actual != expected",
+  "choices": [
+   "actual != expected",
+   "actual == expected",
+   "not expected",
+   "len(expected) == 3"
+  ],
+  "explain": "ヘッダーの名称と順番を検証する。列追加を許容する仕様なら別設計。",
+  "prompt": "指定の3列と一致するか確認する。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d44",
+  "chapter": 8,
+  "title": "空行を飛ばす",
+  "code": "for row in ws.iter_rows(min_row=2, values_only=True):\n    if all(is_blank(v) for v in row):\n        _____",
+  "answer": "continue",
+  "choices": [
+   "continue",
+   "break",
+   "return",
+   "pass"
+  ],
+  "explain": "continueは今回の行だけスキップ。is_blankはNoneと空白文字を判定し、0を有効にする。",
+  "prompt": "途中の空行を無視して後続を取り込む。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d45",
+  "chapter": 8,
+  "title": "行番号付きセル取得",
+  "code": "for n, row in enumerate(ws.iter_rows(min_row=2, values_only=True), _____):\n    validate(n, row)",
+  "answer": "start=2",
+  "choices": [
+   "start=2",
+   "start=1",
+   "start=0",
+   "stop=2"
+  ],
+  "explain": "元のExcel行番号を返せるようにする。",
+  "prompt": "エラーにExcelの行番号を記録する。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d46",
+  "chapter": 8,
+  "title": "結合セル",
+  "code": "ws.merge_cells('A1:B1')\nws['A1'] = '予約'\nprint(ws['B1'].value)",
+  "answer": "None",
+  "choices": [
+   "None",
+   "予約",
+   "''",
+   "KeyError"
+  ],
+  "explain": "結合範囲の値は左上セルにある。ほかはMergedCell。",
+  "prompt": "実行結果は？",
+  "kind": "knowledge",
+  "alts": []
+ },
+ {
+  "id": "d47",
+  "chapter": 8,
+  "title": "Excel入力規則",
+  "code": "for rule in ws.data_validations.dataValidation:\n    print(rule.sqref, rule._____)",
+  "answer": "formula1",
+  "choices": [
+   "formula1",
+   "value",
+   "choices",
+   "expression"
+  ],
+  "explain": "formula1は入力規則の条件や候補リストの参照。入力規則はサーバー側の検証を代替しない。",
+  "prompt": "コンボボックスの候補元を確認する。通常モードで読み込んだ場合。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d48",
+  "chapter": 8,
+  "title": "出力時の年月書式",
+  "code": "cell.value = date(2026, 12, 1)\ncell._____ = 'yyyy/mm'",
+  "answer": "number_format",
+  "choices": [
+   "number_format",
+   "value_format",
+   "display_format",
+   "data_type"
+  ],
+  "explain": "日付型を保持したまま見た目だけ年月に設定する。",
+  "prompt": "セルの日付表示を年月にする。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d49",
+  "chapter": 8,
+  "title": "列幅",
+  "code": "ws.column_dimensions['A']._____ = 20",
+  "answer": "width",
+  "choices": [
+   "width",
+   "size",
+   "length",
+   "height"
+  ],
+  "explain": "column_dimensionsで列幅を設定する。",
+  "prompt": "A列を広げる。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d50",
+  "chapter": 8,
+  "title": "大量Excelの書き込み",
+  "code": "wb = Workbook(_____)\nws = wb.create_sheet()\nfor row in rows:\n    ws.append(row)",
+  "answer": "write_only=True",
+  "choices": [
+   "write_only=True",
+   "read_only=True",
+   "data_only=True",
+   "optimized=False"
+  ],
+  "explain": "write_onlyモードで大量の行を順次出力。任意セル編集などは制約がある。",
+  "prompt": "メモリ使用を抑えて大量出力する。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d51",
+  "chapter": 8,
+  "title": "ワークブックの後処理",
+  "code": "wb = load_workbook(file, read_only=True)\ntry:\n    process(wb)\nfinally:\n    wb._____",
+  "answer": "close()",
+  "choices": [
+   "close()",
+   "save()",
+   "delete()",
+   "commit()"
+  ],
+  "explain": "読み込み専用ブックはcloseでファイル資源を解放する。",
+  "prompt": "例外時にもファイルを閉じる。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d52",
+  "chapter": 8,
+  "title": "数式注入対策",
+  "code": "cell.value = untrusted_text\ncell._____ = 's'",
+  "answer": "data_type",
+  "choices": [
+   "data_type",
+   "number_format",
+   "style",
+   "font"
+  ],
+  "explain": "ユーザー由来の文字列を明示的に文字列セルとして扱う。CSV出力では別途対策が必要。",
+  "prompt": "=で始まる入力を数式として保存したくない。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d53",
+  "chapter": 9,
+  "title": "アップロード容量制限",
+  "code": "if file.size > MAX_BYTES:\n    raise ValidationError('容量超過')",
+  "answer": "file.size",
+  "choices": [
+   "file.size",
+   "len(file.name)",
+   "file.content_type",
+   "file.charset"
+  ],
+  "explain": "UploadedFile.sizeはバイト単位。拡張子・内容・展開後サイズ等も検査する。",
+  "prompt": "容量判定に使用している属性は？",
+  "kind": "knowledge",
+  "alts": []
+ },
+ {
+  "id": "d54",
+  "chapter": 9,
+  "title": "壊れたxlsxの例外",
+  "code": "from zipfile import BadZipFile\ntry:\n    wb = load_workbook(file)\nexcept _____:\n    raise ValidationError('不正なファイル')",
+  "answer": "BadZipFile",
+  "choices": [
+   "BadZipFile",
+   "KeyError",
+   "StopIteration",
+   "ZeroDivisionError"
+  ],
+  "explain": "xlsxはZIP形式。BadZipFileは破損の一例で、他の想定例外も個別に扱う。",
+  "prompt": "ZIPとして破損したファイルを検出する。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d55",
+  "chapter": 9,
+  "title": "一括取込の重複",
+  "code": "seen = set()\nfor row in rows:\n    code = row['code']\n    if code in seen:\n        raise ValidationError('ファイル内重複')\n    seen._____(code)",
+  "answer": "add",
+  "choices": [
+   "add",
+   "append",
+   "extend",
+   "update"
+  ],
+  "explain": "set.addで既出番号を保持し、同一ファイルの重複を検出。",
+  "prompt": "重複チェックの空欄を埋める。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d56",
+  "chapter": 9,
+  "title": "外部キーをまとめて解決",
+  "code": "staff_map = Staff.objects.in_bulk(ids)\nfor row in rows:\n    staff = staff_map.get(row['staff_id'])",
+  "answer": "in_bulk(ids)",
+  "choices": [
+   "in_bulk(ids)",
+   "get(ids)",
+   "filter(ids)",
+   "values(ids)"
+  ],
+  "explain": "in_bulkは主キー等をキーとする辞書を返し、行ごとのDB検索を減らす。権限でQuerySetを絞ることも必要。",
+  "prompt": "複数主キーのモデルを辞書として取得するメソッドは？",
+  "kind": "knowledge",
+  "alts": []
+ },
+ {
+  "id": "d57",
+  "chapter": 9,
+  "title": "認可済み担当者の照合",
+  "code": "staff_map = Staff.objects.filter(department=user.department).in_bulk(ids)\nif row['staff_id'] not in staff_map:\n    _____",
+  "answer": "raise ValidationError('担当者が不正')",
+  "choices": [
+   "raise ValidationError('担当者が不正')",
+   "pass",
+   "return True",
+   "Staff.objects.create()"
+  ],
+  "explain": "存在と認可を同時に確認する。ブラウザの選択肢だけを信用しない。",
+  "prompt": "担当者が許可範囲外ならどうする？",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d58",
+  "chapter": 9,
+  "title": "検証結果の集約",
+  "code": "errors = []\nfor n, row in enumerate(rows, 2):\n    try:\n        validate(row)\n    except ValidationError as e:\n        errors.append({'row': n, 'error': str(e)})\nif errors:\n    return JsonResponse({'errors': errors}, status=_____)",
+  "answer": "400",
+  "choices": [
+   "400",
+   "200",
+   "302",
+   "204"
+  ],
+  "explain": "入力不正を400として返す設計例。DB更新前に全件を検証する。",
+  "prompt": "検証エラーのHTTPステータスを選ぶ。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d59",
+  "chapter": 9,
+  "title": "更新対象のロック",
+  "code": "with transaction.atomic():\n    booking = Booking.objects._____().get(pk=pk)\n    booking.status = 'done'\n    booking.save(update_fields=['status'])",
+  "answer": "select_for_update",
+  "choices": [
+   "select_for_update",
+   "select_related",
+   "prefetch_related",
+   "iterator"
+  ],
+  "explain": "対応DBではトランザクション中に対象行をロックし、競合更新を制御できる。",
+  "prompt": "同一予約への競合更新を防ぎたい。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d60",
+  "chapter": 9,
+  "title": "更新カラムの限定",
+  "code": "booking.status = 'done'\nbooking.save(_____)",
+  "answer": "update_fields=['status']",
+  "choices": [
+   "update_fields=['status']",
+   "fields=['status']",
+   "only=['status']",
+   "status='done'"
+  ],
+  "explain": "更新対象を限定する。自動更新フィールドも必要に応じ含める。",
+  "prompt": "statusだけを更新する。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d61",
+  "chapter": 9,
+  "title": "再利用可能なサービス",
+  "code": "class ImportService:\n    def __init__(self, reader, validator, repository):\n        self.reader = reader\n        self.validator = validator\n        self.repository = repository",
+  "answer": "コンポジション",
+  "choices": [
+   "コンポジション",
+   "多重継承",
+   "デコレータ",
+   "シングルトン"
+  ],
+  "explain": "読み込み・検証・保存を独立した部品として注入する。テストで置換しやすい。",
+  "prompt": "このクラス設計で用いられている考え方は？",
+  "kind": "knowledge",
+  "alts": []
+ },
+ {
+  "id": "d62",
+  "chapter": 9,
+  "title": "テスト用Excelを作成",
+  "code": "buf = io.BytesIO()\nwb = Workbook()\nwb.active.append(['予約番号', '開始日'])\nwb.save(buf)\nbuf._____",
+  "answer": "seek(0)",
+  "choices": [
+   "seek(0)",
+   "close()",
+   "truncate(0)",
+   "flush()"
+  ],
+  "explain": "読み込み開始位置に戻す。テストではSimpleUploadedFileなどに渡す。",
+  "prompt": "生成したExcelを最初から読み込めるようにする。",
+  "kind": "fill",
+  "alts": []
+ },
+ {
+  "id": "d63",
+  "chapter": 9,
+  "title": "AJAXの二重送信",
+  "code": "送信ボタンを無効化しても、直接HTTPリクエストは再送できる。",
+  "answer": "DB制約や冪等性キーでサーバー側も守る",
+  "choices": [
+   "DB制約や冪等性キーでサーバー側も守る",
+   "JavaScriptだけで完全に防げる",
+   "CSRFを無効化する",
+   "GETに変える"
+  ],
+  "explain": "ボタン無効化はUX対策。重複更新はサーバー側で防ぐ。",
+  "prompt": "重複登録を防ぐため必要な対策は？",
+  "kind": "knowledge",
   "alts": []
  }
 ];
