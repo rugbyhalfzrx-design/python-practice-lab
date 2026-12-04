@@ -660,7 +660,7 @@ window.PRACTICE_LABS=[
   "course": "html",
   "title": "数字の入力範囲",
   "goal": "10を超える件数で保存を押す。",
-  "html": "<form><label>件数 <input type='number' min='1' ='10' value='11'></label><button>保存</button></form>",
+  "html": "<form><label>件数 <input type='number' min='1'  value='11'></label><button>保存</button></form>",
   "css": "",
   "js": "",
   "solution": {
@@ -676,7 +676,7 @@ window.PRACTICE_LABS=[
   "course": "html",
   "title": "入力文字数の上限",
   "goal": "5文字以上入力して上限を確認する。",
-  "html": "<label>予約番号 <input type='text' ='4' placeholder='4文字まで'></label>",
+  "html": "<label>予約番号 <input type='text'  placeholder='4文字まで'></label>",
   "css": "",
   "js": "",
   "solution": {
@@ -692,7 +692,7 @@ window.PRACTICE_LABS=[
   "course": "html",
   "title": "年月フィールド",
   "goal": "年月専用入力を使ってみる。",
-  "html": "<label>対象月 <input type='' name='month'></label>",
+  "html": "<label>対象月 <input type='text' name='month'></label>",
   "css": "",
   "js": "",
   "solution": {
@@ -708,7 +708,7 @@ window.PRACTICE_LABS=[
   "course": "html",
   "title": "コンボボックスの候補",
   "goal": "担当者Aの選択肢を追加する。",
-  "html": "<select name='staff'><option value=''>選択してください</option>< value='1'>担当者A</></select>",
+  "html": "<select name='staff'><option value=''>選択してください</option></select>",
   "css": "",
   "js": "",
   "solution": {
@@ -772,7 +772,7 @@ window.PRACTICE_LABS=[
   "course": "html",
   "title": "ラベルと入力欄",
   "goal": "ラベルを押すと入力欄にフォーカスさせる。",
-  "html": "<label ='code'>予約番号（ここを押す）</label><input id='code'>",
+  "html": "<label >予約番号（ここを押す）</label><input id='code'>",
   "css": "",
   "js": "",
   "solution": {
@@ -820,7 +820,7 @@ window.PRACTICE_LABS=[
   "course": "html",
   "title": "ファイル選択",
   "goal": "Excelファイル選択のヒントを指定する。ファイルは送信しない。",
-  "html": "<label>Excel <input type='file' ='.xlsx'></label>",
+  "html": "<label>Excel <input type='file' ></label>",
   "css": "",
   "js": "",
   "solution": {
@@ -836,7 +836,7 @@ window.PRACTICE_LABS=[
   "course": "html",
   "title": "パターンによる検証",
   "goal": "小文字と英大文字3文字で検証を比較する。",
-  "html": "<form><label>英大文字3桁 <input ='[A-Z]{3}' value='abc'></label><button>検証</button></form>",
+  "html": "<form><label>英大文字3桁 <input  value='abc'></label><button>検証</button></form>",
   "css": "",
   "js": "",
   "solution": {
@@ -852,7 +852,7 @@ window.PRACTICE_LABS=[
   "course": "html",
   "title": "フォームのグループ",
   "goal": "関連項目を枠と見出しでグループ化する。",
-  "html": "<><legend>検索条件</legend><label>開始月 <input type='month'></label><label>終了月 <input type='month'></label></>",
+  "html": "<div><legend>検索条件</legend><label>開始月 <input type='month'></label><label>終了月 <input type='month'></label></div>",
   "css": "",
   "js": "",
   "solution": {
@@ -868,7 +868,7 @@ window.PRACTICE_LABS=[
   "course": "html",
   "title": "表の列見出し",
   "goal": "予約番号の列見出しを作る。",
-  "html": "<table><thead><tr>< scope='col'>予約番号</><th>担当者</th></tr></thead><tbody><tr><td>A001</td><td>田中</td></tr></tbody></table>",
+  "html": "<table><thead><tr><td scope='col'>予約番号</td><th>担当者</th></tr></thead><tbody><tr><td>A001</td><td>田中</td></tr></tbody></table>",
   "css": "",
   "js": "",
   "solution": {
@@ -884,7 +884,7 @@ window.PRACTICE_LABS=[
   "course": "html",
   "title": "表のセル結合",
   "goal": "見出しを2列にまたがらせる。",
-  "html": "<table><tr><th ='2'>予約情報</th></tr><tr><td>A001</td><td>田中</td></tr></table>",
+  "html": "<table><tr><th >予約情報</th></tr><tr><td>A001</td><td>田中</td></tr></table>",
   "css": "",
   "js": "",
   "solution": {
@@ -900,7 +900,7 @@ window.PRACTICE_LABS=[
   "course": "html",
   "title": "リストを折りたたむ",
   "goal": "詳細情報を開閉する見出しを付ける。",
-  "html": "<details><>詳細情報</><p>予約番号 A001</p></details>",
+  "html": "<details><p>詳細情報</p><p>予約番号 A001</p></details>",
   "css": "",
   "js": "",
   "solution": {
@@ -916,7 +916,7 @@ window.PRACTICE_LABS=[
   "course": "html",
   "title": "画像の代替テキスト",
   "goal": "画像の代替テキストを設定する。見た目は通常変わらない。",
-  "html": "<img src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2260%22%3E%3Crect width=%22120%22 height=%2260%22 fill=%22%2375dab5%22/%3E%3C/svg%3E' ='予約状況のイメージ'>",
+  "html": "<img src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2260%22%3E%3Crect width=%22120%22 height=%2260%22 fill=%22%2375dab5%22/%3E%3C/svg%3E' >",
   "css": "",
   "js": "",
   "solution": {
@@ -932,7 +932,7 @@ window.PRACTICE_LABS=[
   "course": "html",
   "title": "入力候補のdatalist",
   "goal": "入力欄に候補を紐づける。",
-  "html": "<input ='cities' placeholder='都市名'><datalist id='cities'><option value='東京'><option value='千葉'></datalist>",
+  "html": "<input  placeholder='都市名'><datalist id='cities'><option value='東京'><option value='千葉'></datalist>",
   "css": "",
   "js": "",
   "solution": {
@@ -948,7 +948,7 @@ window.PRACTICE_LABS=[
   "course": "html",
   "title": "フォームのリセット",
   "goal": "入力を書き換えてから初期値へ戻す。",
-  "html": "<form><input value='初期値'><button type=''>初期値に戻す</button></form>",
+  "html": "<form><input value='初期値'><button type='button'>初期値に戻す</button></form>",
   "css": "",
   "js": "",
   "solution": {
@@ -1370,7 +1370,7 @@ window.PRACTICE_EXTRA={
    "choices": [
     "option:selected",
     "option:first",
-    "option:checked",
+    "option:last",
     "select:selected"
    ],
    "explain": "下の実習プレビューで正解コードを反映し、操作して動作を確認しましょう。",
