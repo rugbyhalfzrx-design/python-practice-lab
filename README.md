@@ -1,17 +1,15 @@
-# Practice Lab
+# Practice Lab v2.0
 
-Python実践（127問）とDjango実践（34問＋総合ケース）を共通ホームから選べるスマホ対応学習アプリ。
+スマホ対応の独自学習教材。Python実践213問、Django実践63問＋総合ケース、JavaScript実践（Vanilla JS 26問・jQuery 28問）、HTML実践27問。合計357問。
 
-## GitHub Pages
-Settings → Pages → Deploy from a branch → main / (root) → Save。
+共通ホームから4コースを選択。JavaScriptは2方式を選べる。分野別・ランダム・誤答復習・選択式・入力式、Python模試40問。学習記録は既存localStorageを継続利用。
 
-## 学習機能
-- 分野別、全問、ランダム、誤答復習、Python独自模試40問
-- 選択式・入力式、コード出力・穴埋め、解説
-- 端末内 localStorage に学習履歴保存
-- Service Worker による初回読み込み後のオフライン利用（対応ブラウザ）
+GitHub Pages: main / (root)。Service Workerで対応ブラウザのオフライン利用を支援。
 
-Python教材は独自作成の問題で、公式過去問ではありません。Django実践は架空の予約管理システムを題材にしています。任意コードやDjangoサーバーは実行しません。総合ケースの出力は模擬です。入力式は文字列比較で、同等の別解をすべて判定するものではありません。
+Python公式試験概要: https://pythonic-exam.com/exam/jissen
+openpyxl: https://openpyxl.readthedocs.io/en/stable/tutorial.html
+jQuery: https://api.jquery.com/
 
-## 教材データ
-Python問題は bank-1.txt〜bank-3.txt を連結し、Base64 → zlib/deflate → UTF-8 JSON として読み込みます。Django問題は django.js です。
+問題は独自作成。試験範囲の完全網羅や合格を保証しない。Django・JavaScript・HTMLはコード読解・穴埋め・模擬動作の教材で、任意コードや実際のDjangoサーバーは実行しない。入力式は文字列比較であり、すべての別解を判定するものではない。
+
+教材: python.js / django.js / frontend.js。旧圧縮bank-*.txtは読み込みに使用しない。
