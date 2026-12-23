@@ -12,10 +12,11 @@ window.PYTHON_QUESTIONS=[
    "python -m pip .venv",
    "python -m virtual .venv"
   ],
-  "explain": "venv は独立したパッケージ環境を作る標準モジュールです。",
+  "explain": "プロジェクトごとに依存ライブラリのバージョンを分ける仕組みです。python -m は今選択しているPythonでモジュールを起動し、venv は .venv ディレクトリに専用環境を作ります。作成後は環境を有効化するか、その中のPythonを直接使います。グローバル環境へのインストールと混ぜないようにしましょう。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "# Windows PowerShell\npython -m venv .venv\n.\\.venv\\Scripts\\Activate.ps1\n# WSL / Linux\nsource .venv/bin/activate"
  },
  {
   "id": "p2",
@@ -29,10 +30,11 @@ window.PYTHON_QUESTIONS=[
    "pip show",
    "pip check"
   ],
-  "explain": "pip freeze は固定バージョンを含む一覧を出力します。",
+  "explain": "freeze は現在の環境に入っている配布パッケージを name==version 形式などで出力します。リダイレクトで保存し、別環境で pip install -r を使えば依存を再現できます。ただしOS差や間接依存もあり、完全な再現を保証するロックファイルとは異なります。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "python -m pip freeze > requirements.txt\npython -m pip install -r requirements.txt"
  },
  {
   "id": "p3",
@@ -46,10 +48,11 @@ window.PYTHON_QUESTIONS=[
    "-i",
    "-V"
   ],
-  "explain": "-m はモジュール名を指定。-c はコード文字列を実行します。",
+  "explain": "python -m はファイルパスではなくモジュール名を指定し、そのモジュールを __main__ として実行します。python -m pip なら選んだPythonに対応するpipを使えます。python -c は直接コード文字列を実行する別のオプションです。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "python -m pip --version\npython -m unittest"
  },
  {
   "id": "p4",
@@ -63,10 +66,11 @@ window.PYTHON_QUESTIONS=[
    "GET_USER_NAME",
    "getUserName"
   ],
-  "explain": "関数・変数は snake_case、クラスは CapWords、定数は大文字が基本です。",
+  "explain": "snake_case は単語を小文字とアンダースコアでつなぎます。get_user_name なら処理が動詞から始まり意味も読みやすくなります。クラスは UserProfile、定数は MAX_RETRIES のように区別するとコードレビューで役割が伝わります。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "def get_user_name(user):\n    return user.name\n\nclass UserProfile:\n    pass\n\nMAX_RETRIES = 3"
  },
  {
   "id": "p5",
@@ -80,10 +84,11 @@ window.PYTHON_QUESTIONS=[
    "3",
    "8"
   ],
-  "explain": "1段につきスペース4個が基本です。",
+  "explain": "Pythonはインデントでブロックの範囲を決めます。PEP 8では1段にスペース4個を推奨します。ifや関数の内部を同じ深さに揃えます。タブとスペースを混在させると TabError や意図しない構造につながります。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "def greet(name):\n    if name:\n        return f'Hello {name}'\n    return 'Hello'"
  },
  {
   "id": "p6",
@@ -97,10 +102,11 @@ window.PYTHON_QUESTIONS=[
    "サードパーティ → ローカル → 標準",
    "アルファベット順のみ"
   ],
-  "explain": "各グループを空行で分けます。",
+  "explain": "importは標準ライブラリ、外部パッケージ、自作モジュールの順に並べ、各グループを空行で分けます。どこから依存しているかが読み取りやすくなります。isortやRuff等でチームの設定に合わせて整形できます。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "import json\nfrom pathlib import Path\n\nimport django\n\nfrom . import services"
  },
  {
   "id": "p7",
@@ -114,10 +120,11 @@ window.PYTHON_QUESTIONS=[
    "from pep import zen",
    "help(zen)"
   ],
-  "explain": "import this は Python の設計思想を表示します。",
+  "explain": "import this はPythonの設計思想を紹介する短い文章を表示します。例えば読みやすさや明示的な設計を重視する考え方があります。暗記というより、複雑な内包表記や例外処理を読みやすく直す際の判断材料にしましょう。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "import this"
  },
  {
   "id": "p8",
@@ -131,10 +138,11 @@ window.PYTHON_QUESTIONS=[
    "x in None",
    "x is \"None\""
   ],
-  "explain": "None はシングルトン。is で同一性を確認します。",
+  "explain": "None は値がないことを表す単一のオブジェクトです。is は同一オブジェクトか、== は値が等しいかを調べます。None判定は is None と書くことで、0や空文字などの有効な値を誤って未入力扱いすることを防げます。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "count = 0\nif count is None:\n    print('未入力')\nelse:\n    print(count)  # 0"
  },
  {
   "id": "p9",
@@ -148,10 +156,11 @@ window.PYTHON_QUESTIONS=[
    "100文字",
    "120文字"
   ],
-  "explain": "PEP 8の原則は79文字。チームで合意した例外もあります。",
+  "explain": "PEP 8の通常コードの行長の目安は79文字です。ただしチーム合意によって異なる長さを設定できます。括弧の中で行を分けると長い関数呼び出しを読みやすくできます。Blackの既定88文字など、実際にはプロジェクト設定を優先します。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "result = calculate_total(\n    price=1000,\n    quantity=3,\n)"
  },
  {
   "id": "p10",
@@ -165,10 +174,11 @@ window.PYTHON_QUESTIONS=[
    "[1, 2]\n[1, 2]",
    "TypeError"
   ],
-  "explain": "デフォルト引数は関数定義時に一度だけ評価されるので、同じリストを再利用します。",
+  "explain": "def を実行した時点で [] が1回だけ作られ、関数のデフォルト値として保存されます。f(1)で同じリストに1を追加し、f(2)でもそのリストへ2を追加します。毎回新しいリストが欲しいなら a=None にして関数内で作ります。",
   "code": "def f(x, a=[]):\n    a.append(x)\n    return a\nprint(f(1))\nprint(f(2))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "def f(x, a=None):\n    if a is None:\n        a = []\n    a.append(x)\n    return a\nprint(f(1))  # [1]\nprint(f(2))  # [2]"
  },
  {
   "id": "p11",
@@ -182,10 +192,11 @@ window.PYTHON_QUESTIONS=[
    "None",
    "NameError"
   ],
-  "explain": "デフォルト値は定義時の n=3 を保持します。",
+  "explain": "関数を定義した時点で x=n の右辺が評価され、当時の3が保存されます。その後 n=8 と名前を付け替えても、保存されたデフォルト値は変わりません。呼び出し時の値を使いたい場合は関数内で n を参照します。",
   "code": "n = 3\ndef f(x=n):\n    return x\nn = 8\nprint(f())",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "n = 3\ndef f(x=n):\n    return x\nn = 8\nprint(f())"
  },
  {
   "id": "p12",
@@ -199,10 +210,11 @@ window.PYTHON_QUESTIONS=[
    "7",
    "TypeError"
   ],
-  "explain": "* より後はキーワード専用引数です。",
+  "explain": "* の後に宣言した b はキーワード専用です。f(3,b=4)では a=3、b=4 となり、掛け算で12を返します。f(3,4)はTypeErrorになります。オプションの意味が呼び出し側で明確になるため、設定用引数に便利です。",
   "code": "def f(a, *, b=2):\n    return a * b\nprint(f(3, b=4))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "def f(a, *, b=2):\n    return a * b\nprint(f(3, b=4))"
  },
  {
   "id": "p13",
@@ -216,10 +228,11 @@ window.PYTHON_QUESTIONS=[
    "3",
    "TypeError"
   ],
-  "explain": "/ より前は位置専用。b はキーワードでも渡せます。",
+  "explain": "/ より前の a は位置専用引数なので、f(a=3,b=5)とは書けません。bは通常の引数で位置でもキーワードでも渡せます。今回 a=3、b=5 なので8です。公開APIの引数名変更を柔軟にする用途もあります。",
   "code": "def f(a, /, b):\n    return a+b\nprint(f(3, b=5))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "def f(a, /, b):\n    return a+b\nprint(f(3, b=5))"
  },
  {
   "id": "p14",
@@ -233,10 +246,11 @@ window.PYTHON_QUESTIONS=[
    "(1, 2, 3) {}",
    "TypeError"
   ],
-  "explain": "args はタプル、kwargs は辞書です。",
+  "explain": "*args は余分な位置引数をタプルに、**kwargs は余分なキーワード引数を辞書にまとめます。f(1,2,x=3)では args=(1,2)、kwargs={'x':3}です。デコレータで元関数へ任意の引数を渡すときも使います。",
   "code": "def f(*args, **kwargs):\n    print(args, kwargs)\nf(1, 2, x=3)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "def f(*args, **kwargs):\n    print(args, kwargs)\nf(1, 2, x=3)"
  },
  {
   "id": "p15",
@@ -250,10 +264,11 @@ window.PYTHON_QUESTIONS=[
    "5",
    "NameError"
   ],
-  "explain": "inner は外側の x を参照し続けます。",
+  "explain": "outer(5)を呼ぶと x=5 を参照する inner 関数が返されます。outer の処理終了後も inner は外側の変数を保持します。f(4)で y=4 が入り5+4=9となります。設定済みの処理を作る関数やデコレータの基礎です。",
   "code": "def outer(x):\n    def inner(y):\n        return x+y\n    return inner\nf = outer(5)\nprint(f(4))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "def outer(x):\n    def inner(y):\n        return x+y\n    return inner\nf = outer(5)\nprint(f(4))"
  },
  {
   "id": "p16",
@@ -267,10 +282,11 @@ window.PYTHON_QUESTIONS=[
    "2",
    "UnboundLocalError"
   ],
-  "explain": "nonlocal は外側の関数スコープの変数へ代入します。",
+  "explain": "g 内の nonlocal x は一番近い外側の関数スコープにある x を指します。x+=2 で外の1が3に変わり、fのreturnは3です。nonlocal を付けずに代入するとローカル変数扱いになり、ここでは UnboundLocalError です。",
   "code": "def f():\n    x=1\n    def g():\n        nonlocal x\n        x+=2\n    g()\n    return x\nprint(f())",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "def f():\n    x=1\n    def g():\n        nonlocal x\n        x+=2\n    g()\n    return x\nprint(f())"
  },
  {
   "id": "p17",
@@ -284,10 +300,11 @@ window.PYTHON_QUESTIONS=[
    "7\n[]",
    "[3, 7]"
   ],
-  "explain": "next は1件消費するため、残りは7だけです。",
+  "explain": "yield を含む関数は呼んだだけでは本体を実行せず、ジェネレータを返します。next(x)で最初の3を返して停止し、list(x)で次のyieldから再開して7を集めます。大きなデータを一度に保持せず順に処理できます。",
   "code": "def g():\n    yield 3\n    yield 7\nx=g()\nprint(next(x))\nprint(list(x))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "def g():\n    yield 3\n    yield 7\nx=g()\nprint(next(x))\nprint(list(x))"
  },
  {
   "id": "p18",
@@ -301,10 +318,11 @@ window.PYTHON_QUESTIONS=[
    "[0, 1, 4]\nNone",
    "[]\n[]"
   ],
-  "explain": "ジェネレータは一度消費すると再利用できません。",
+  "explain": "ジェネレータ式は要素を必要になった時に作ります。最初のlist(g)が0,1,4をすべて消費し、2回目には残りがありません。繰り返し使いたいならリストへ保存するか、ジェネレータを作り直します。",
   "code": "g = (x*x for x in range(3))\nprint(list(g))\nprint(list(g))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "g = (x*x for x in range(3))\nprint(list(g))\nprint(list(g))"
  },
  {
   "id": "p19",
@@ -318,10 +336,11 @@ window.PYTHON_QUESTIONS=[
    "try\nexcept",
    "except\nfinally"
   ],
-  "explain": "finally は例外処理後も実行されます。",
+  "explain": "tryで文字を出力した後にValueErrorを送出すると、その後のtry内処理は飛ばされ、一致するexceptへ移ります。続いてfinallyが実行されます。finallyは正常終了でも例外でも原則実行されるため、資源の後始末に使います。",
   "code": "try:\n    print(\"try\")\n    raise ValueError()\nexcept ValueError:\n    print(\"except\")\nfinally:\n    print(\"finally\")",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "try:\n    print(\"try\")\n    raise ValueError()\nexcept ValueError:\n    print(\"except\")\nfinally:\n    print(\"finally\")"
  },
  {
   "id": "p20",
@@ -335,10 +354,11 @@ window.PYTHON_QUESTIONS=[
    "end",
    "error\nend"
   ],
-  "explain": "else は try が例外なく終了したときに実行されます。",
+  "explain": "10//2 は5となり例外が起きないため except は実行されず、elseで5を表示します。最後にfinallyが実行されendを表示します。成功後の処理をelseに分けると、捕まえる例外の範囲を狭くできます。",
   "code": "try:\n    x=10//2\nexcept ZeroDivisionError:\n    print(\"error\")\nelse:\n    print(x)\nfinally:\n    print(\"end\")",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "try:\n    x=10//2\nexcept ZeroDivisionError:\n    print(\"error\")\nelse:\n    print(x)\nfinally:\n    print(\"end\")"
  },
  {
   "id": "p21",
@@ -352,10 +372,11 @@ window.PYTHON_QUESTIONS=[
    "NoneType",
    "TypeError"
   ],
-  "explain": "raise ... from e は元の例外を __cause__ に設定します。",
+  "explain": "int('x') が ValueError を起こし、内側のexceptで RuntimeError を新たに発生させます。from e は元の原因を明示し、外側で捕まえた RuntimeError の __cause__ にValueErrorが入ります。業務エラーへ変換しても原因を失わない書き方です。",
   "code": "try:\n    try:\n        int(\"x\")\n    except ValueError as e:\n        raise RuntimeError(\"bad\") from e\nexcept RuntimeError as e:\n    print(type(e.__cause__).__name__)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "try:\n    try:\n        int(\"x\")\n    except ValueError as e:\n        raise RuntimeError(\"bad\") from e\nexcept RuntimeError as e:\n    print(type(e.__cause__).__name__)"
  },
  {
   "id": "p22",
@@ -369,10 +390,11 @@ window.PYTHON_QUESTIONS=[
    "None",
    "TypeError"
   ],
-  "explain": "@deco は f=deco(f) に相当します。",
+  "explain": "@deco が付くと、定義後に f=deco(f) が実行され、元関数の代わりにwrapが名前fに入ります。f()を呼ぶとwrapが元関数の5を取得し2倍にして10を返します。ログや認証など共通処理を追加する仕組みです。",
   "code": "def deco(f):\n    def wrap():\n        return f()*2\n    return wrap\n@deco\ndef f():\n    return 5\nprint(f())",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "def deco(f):\n    def wrap():\n        return f()*2\n    return wrap\n@deco\ndef f():\n    return 5\nprint(f())"
  },
  {
   "id": "p23",
@@ -386,10 +408,11 @@ window.PYTHON_QUESTIONS=[
    "deco",
    "f"
   ],
-  "explain": "wraps は元の関数の名前などのメタデータを引き継ぎます。",
+  "explain": "デコレータで関数を包むと、そのままでは名前がwrapperになります。@wraps(f)は元関数の __name__、docstring などを引き継ぎ、__wrapped__ も設定します。ログ、デバッグ、ドキュメント生成で元の関数を判別しやすくなります。",
   "code": "from functools import wraps\ndef deco(f):\n    @wraps(f)\n    def wrapper():\n        return f()\n    return wrapper\n@deco\ndef hello():\n    return 1\nprint(hello.__name__)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from functools import wraps\ndef deco(f):\n    @wraps(f)\n    def wrapper():\n        return f()\n    return wrapper\n@deco\ndef hello():\n    return 1\nprint(hello.__name__)"
  },
  {
   "id": "p24",
@@ -403,10 +426,11 @@ window.PYTHON_QUESTIONS=[
    "9\nopen\nclose",
    "open\n9"
   ],
-  "explain": "yield 前が入場、yield 値が as に渡り、yield 後が正常退出時に実行されます。",
+  "explain": "with に入る際、cmは最初のyieldまで実行されopenを表示します。yieldの9がas nに入り、with本体で9を表示します。正常終了時にyieldの後へ進みcloseを表示します。例外時にも後始末したい場合はyieldをtry/finallyで囲みます。",
   "code": "from contextlib import contextmanager\n@contextmanager\ndef cm():\n    print(\"open\")\n    yield 9\n    print(\"close\")\nwith cm() as n:\n    print(n)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from contextlib import contextmanager\n@contextmanager\ndef cm():\n    print('open')\n    try:\n        yield 9\n    finally:\n        print('close')\nwith cm() as n:\n    print(n)"
  },
  {
   "id": "p25",
@@ -420,10 +444,11 @@ window.PYTHON_QUESTIONS=[
    "[10, 20, 30]",
    "[11]"
   ],
-  "explain": "map は各要素を順に関数に渡します。",
+  "explain": "map(f,[1,2,3])は関数fそのものを受け取り、各値をf(1),f(2),f(3)として処理します。mapはイテレータなのでlist()で取り出すと[11,12,13]です。Pythonの内包表記 [f(x) for x in values] と比較すると理解しやすいです。",
   "code": "def f(x):\n    return x+10\nprint(list(map(f,[1,2,3])))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "def f(x):\n    return x + 10\nvalues = [1, 2, 3]\nprint([f(x) for x in values])"
  },
  {
   "id": "p26",
@@ -437,10 +462,11 @@ window.PYTHON_QUESTIONS=[
    "[[9], [2]]",
    "[[1, 9], [2, 9]]"
   ],
-  "explain": "外側のリストだけコピーされ、内側のリストは共有されます。",
+  "explain": "a.copy()は外側のリストだけを作り直し、内部のリストへの参照は共有します。b[0].append(9)はa[0]と同じオブジェクトを変更するためaも変化します。独立したネスト構造が必要なら copy.deepcopy を検討します。",
   "code": "a=[[1],[2]]\nb=a.copy()\nb[0].append(9)\nprint(a)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "a=[[1],[2]]\nb=a.copy()\nb[0].append(9)\nprint(a)"
  },
  {
   "id": "p27",
@@ -454,10 +480,11 @@ window.PYTHON_QUESTIONS=[
    "0 [1, 2, 3, 4] 4",
    "1 [2, 3] 4"
   ],
-  "explain": "*b は余った要素をリストとして受け取ります。",
+  "explain": "右辺range(5)は0から4です。最初の0がa、最後の4がc、残った1,2,3が*bにリストとして入ります。通常のアンパックは個数を合わせる必要がありますが、*を使うと残りを柔軟に受け取れます。",
   "code": "a, *b, c = range(5)\nprint(a,b,c)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "a, *b, c = range(5)\nprint(a,b,c)"
  },
  {
   "id": "p28",
@@ -471,10 +498,11 @@ window.PYTHON_QUESTIONS=[
    "{1, 9}",
    "[1, 9]"
   ],
-  "explain": "if の条件が真となる奇数のみ辞書を構築します。",
+  "explain": "range(4)は0,1,2,3です。if x%2 は余り1のときだけ真なので1と3が選ばれます。各xをキー、x*xを値として辞書に追加するため {1:1,3:9} になります。複雑になったら通常のforに展開しましょう。",
   "code": "print({x: x*x for x in range(4) if x%2})",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "print({x: x*x for x in range(4) if x%2})"
  },
  {
   "id": "p29",
@@ -488,10 +516,11 @@ window.PYTHON_QUESTIONS=[
    "[4, 2, 0]",
    "[5, 4, 3]"
   ],
-  "explain": "負のステップは末尾から逆方向に進みます。",
+  "explain": "スライスは [開始:終了:ステップ] です。開始・終了を省略してステップを-2にすると末尾5から逆方向に2個ずつ進むため5,3,1が選ばれます。終了位置は含まれません。",
   "code": "print([0,1,2,3,4,5][::-2])",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "print([0,1,2,3,4,5][::-2])"
  },
  {
   "id": "p30",
@@ -505,10 +534,11 @@ window.PYTHON_QUESTIONS=[
    "0 ok",
    "7 ok"
   ],
-  "explain": "and/or は真偽値そのものではなく評価したオペランドを返します。",
+  "explain": "or は左が偽なら右を返し、and は左が真なら右を返します。0 or 7は7、'ok' and 3は3です。両方とも必ずboolを返すわけではありません。0を有効な値として扱う場合、orによるデフォルト設定には注意します。",
   "code": "print(0 or 7, \"ok\" and 3)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "print(0 or 7, \"ok\" and 3)"
  },
  {
   "id": "p31",
@@ -522,10 +552,11 @@ window.PYTHON_QUESTIONS=[
    "{'x': 9, 'z': 3}",
    "TypeError"
   ],
-  "explain": "| は新しい辞書を生成し、キー重複は右側が優先です。",
+  "explain": "辞書の | はPython 3.9以降のマージ演算子です。aのキー順を基にbの値を追加・上書きし、xは右側9になります。元のa,bは変更されません。|=は左の辞書を更新するため区別します。",
   "code": "a={\"x\":1,\"y\":2}\nb={\"x\":9,\"z\":3}\nprint(a|b)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "a={\"x\":1,\"y\":2}\nb={\"x\":9,\"z\":3}\nprint(a|b)"
  },
  {
   "id": "p32",
@@ -539,10 +570,11 @@ window.PYTHON_QUESTIONS=[
    "other",
    "(1, 4)"
   ],
-  "explain": "シーケンスパターンで先頭1に一致し、nに4を束縛します。",
+  "explain": "match は値の構造をパターンと照合します。タプル(1,4)は先頭1に一致し、残り4が変数nへ束縛されるので4を表示します。case _ はその他すべてに一致する予備分岐です。",
   "code": "x=(1, 4)\nmatch x:\n    case (1, n):\n        print(n)\n    case _:\n        print(\"other\")",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "x=(1, 4)\nmatch x:\n    case (1, n):\n        print(n)\n    case _:\n        print(\"other\")"
  },
  {
   "id": "p33",
@@ -556,10 +588,11 @@ window.PYTHON_QUESTIONS=[
    "zip",
    "enumerate"
   ],
-  "explain": "filter は条件が真の要素だけ残します。",
+  "explain": "filterは条件関数を各値に適用し、真と評価された元の値だけを返すイテレータです。1,2は条件x>2を満たさず、3,4が残ります。mapは値を変換し、filterは値を選別する点が違います。",
   "code": "print(list(___(lambda x: x>2, [1,2,3,4])))",
   "kind": "fill",
-  "alts": []
+  "alts": [],
+  "example": "print(list(filter(lambda x: x>2, [1,2,3,4])))"
  },
  {
   "id": "p34",
@@ -573,10 +606,11 @@ window.PYTHON_QUESTIONS=[
    "A",
    "B"
   ],
-  "explain": "子クラスの __init__ が実行され、super() の呼び出し位置で親が実行されます。",
+  "explain": "B()を生成すると子クラスBの __init__ が呼ばれ、最初にBを表示します。super().__init__() が次にAの初期化を呼びAを表示します。親の初期化は子で上書きすると自動では実行されないため必要なとき明示します。",
   "code": "class A:\n    def __init__(self):\n        print(\"A\")\nclass B(A):\n    def __init__(self):\n        print(\"B\")\n        super().__init__()\nB()",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "class A:\n    def __init__(self):\n        print(\"A\")\nclass B(A):\n    def __init__(self):\n        print(\"B\")\n        super().__init__()\nB()"
  },
  {
   "id": "p35",
@@ -590,10 +624,11 @@ window.PYTHON_QUESTIONS=[
    "2",
    "TypeError"
   ],
-  "explain": "子のメソッドが優先され、super() が次のクラスのメソッドを呼びます。",
+  "explain": "Bは親Aのfを同じ名前で再定義します。B().f()はBの実装を呼び、super().f()で親の1を取得し2を加えて3を返します。親の他のメソッドはそのまま継承されるため、一部だけ処理を変える実装に便利です。",
   "code": "class A:\n    def f(self):\n        return 1\nclass B(A):\n    def f(self):\n        return super().f()+2\nprint(B().f())",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "class Base:\n    def validate(self):\n        return True\n    def save(self):\n        return self.validate()\nclass Child(Base):\n    def validate(self):\n        return False\nprint(Child().save())  # False"
  },
  {
   "id": "p36",
@@ -607,10 +642,11 @@ window.PYTHON_QUESTIONS=[
    "1 1 1",
    "9 9 1"
   ],
-  "explain": "インスタンスへの代入は同名のクラス属性を隠します。",
+  "explain": "クラスAのxは共有属性です。a.x=9は通常a専用のインスタンス属性を作り、A.xを変更しません。b.xは自身に値がないのでA.xの1を参照します。クラス属性を変更するにはA.x=...とします。",
   "code": "class A:\n    x=1\na=A(); b=A()\na.x=9\nprint(a.x,b.x,A.x)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "class A:\n    x=1\na=A(); b=A()\na.x=9\nprint(a.x,b.x,A.x)"
  },
  {
   "id": "p37",
@@ -624,10 +660,11 @@ window.PYTHON_QUESTIONS=[
    "None",
    "TypeError"
   ],
-  "explain": "property はメソッドを属性のように参照できます。",
+  "explain": "@property はメソッドを属性のように参照する仕組みです。A().valueと書くと裏でvalue(self)が実行され6が返ります。括弧は不要です。内部計算や入力制御を保ちながら自然な属性インターフェースを提供できます。",
   "code": "class A:\n    @property\n    def value(self):\n        return 6\nprint(A().value)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "class A:\n    @property\n    def value(self):\n        return 6\nprint(A().value)"
  },
  {
   "id": "p38",
@@ -641,10 +678,11 @@ window.PYTHON_QUESTIONS=[
    "None",
    "TypeError"
   ],
-  "explain": "classmethod は呼び出したクラス B を cls として受け取ります。",
+  "explain": "@classmethod は第一引数にインスタンスselfでなく呼び出したクラスclsを受け取ります。B.f()ではcls=BなのでB.nの8を返します。継承先のクラスを生成する代替コンストラクタなどに向きます。",
   "code": "class A:\n    n=3\n    @classmethod\n    def f(cls):\n        return cls.n\nclass B(A):\n    n=8\nprint(B.f())",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "class A:\n    n=3\n    @classmethod\n    def f(cls):\n        return cls.n\nclass B(A):\n    n=8\nprint(B.f())"
  },
  {
   "id": "p39",
@@ -658,10 +696,11 @@ window.PYTHON_QUESTIONS=[
    "None",
    "TypeError"
   ],
-  "explain": "staticmethod には self や cls は自動で渡されません。",
+  "explain": "@staticmethodはselfやclsが自動的に渡されない関数です。A.f(4)ではxに4だけが入り、8を返します。クラスに関連する変換・検証処理で、インスタンスやクラス状態が不要な場合に使えます。",
   "code": "class A:\n    @staticmethod\n    def f(x):\n        return x*2\nprint(A.f(4))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "class A:\n    @staticmethod\n    def f(x):\n        return x*2\nprint(A.f(4))"
  },
  {
   "id": "p40",
@@ -675,10 +714,11 @@ window.PYTHON_QUESTIONS=[
    "0 lab",
    "TypeError"
   ],
-  "explain": "len() は __len__、str() は __str__ を呼びます。",
+  "explain": "len(a)はa.__len__()に対応し、str(a)はa.__str__()に対応します。独自クラスでもこれらを実装するとPython標準の操作に参加できます。__len__は非負の整数、__str__は文字列を返す必要があります。",
   "code": "class A:\n    def __len__(self):\n        return 4\n    def __str__(self):\n        return \"lab\"\na=A()\nprint(len(a),str(a))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "class A:\n    def __len__(self):\n        return 4\n    def __str__(self):\n        return \"lab\"\na=A()\nprint(len(a),str(a))"
  },
  {
   "id": "p41",
@@ -692,10 +732,11 @@ window.PYTHON_QUESTIONS=[
    "A(x=3, y=2)",
    "TypeError"
   ],
-  "explain": "dataclass は初期化や repr などを自動生成します。",
+  "explain": "@dataclass は型注釈で指定したフィールドから __init__ や __repr__ 等を作ります。A(2)はx=2、既定のy=3を持ち、表示はA(x=2,y=3)の形式です。データ保持用クラスの定型コードを減らせます。",
   "code": "from dataclasses import dataclass\n@dataclass\nclass A:\n    x: int\n    y: int=3\nprint(A(2))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from dataclasses import dataclass\n@dataclass\nclass A:\n    x: int\n    y: int=3\nprint(A(2))"
  },
  {
   "id": "p42",
@@ -709,10 +750,11 @@ window.PYTHON_QUESTIONS=[
    "None",
    "TypeError"
   ],
-  "explain": "__call__ によりインスタンスを関数のように呼べます。",
+  "explain": "A()はインスタンスを作り、その直後の(4)が __call__(self,4) を呼び出します。そのため5が返ります。関数だけでなく、呼び出し可能なインスタンスもcallableです。状態を持つ処理を関数のように扱えます。",
   "code": "class A:\n    def __call__(self,x):\n        return x+1\nprint(A()(4))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "class A:\n    def __call__(self,x):\n        return x+1\nprint(A()(4))"
  },
  {
   "id": "p43",
@@ -726,10 +768,11 @@ window.PYTHON_QUESTIONS=[
    "int[list]",
    "list: int"
   ],
-  "explain": "list[int] は要素型を示します。実行時に型を強制するものではありません。",
+  "explain": "list[int] はリストの要素が整数であることを型検査ツールへ伝えます。リストそのものがintという意味ではありません。Pythonは型ヒントだけで実行時に型を強制しないので、外部入力の検証は別途必要です。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "def total(values: list[int]) -> int:\n    return sum(values)\nprint(total([1, 2, 3]))  # 6"
  },
  {
   "id": "p44",
@@ -743,10 +786,11 @@ window.PYTHON_QUESTIONS=[
    "None",
    "int"
   ],
-  "explain": "通常のPythonでは型ヒントだけで実行時の型検査は行われません。",
+  "explain": "型ヒントは原則としてIDEや静的型検査用の情報です。f('hello')は注釈と異なりますが、この関数は受け取った値をそのまま返すのでhelloが出ます。mypyなどでは指摘できます。実行時の検証にはisinstance等を使います。",
   "code": "def f(x:int)->int:\n    return x\nprint(f(\"hello\"))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "def f(x:int)->int:\n    return x\nprint(f(\"hello\"))"
  },
  {
   "id": "p45",
@@ -760,10 +804,11 @@ window.PYTHON_QUESTIONS=[
    "str + None",
    "str(None)"
   ],
-  "explain": "| はユニオン型を表し、Optional[str] と同等です。",
+  "explain": "str | None は文字列またはNoneのどちらかを表すユニオン型です。Optional[str]と同じ意味です。DBで値が存在しない可能性を型に表せます。Noneがあり得るときは文字列操作の前に分岐します。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "def find_name(user_id: int) -> str | None:\n    return '田中' if user_id == 1 else None\nname = find_name(2)\nif name is not None:\n    print(name.upper())"
  },
  {
   "id": "p46",
@@ -777,10 +822,11 @@ window.PYTHON_QUESTIONS=[
    "-> null",
    "-> empty"
   ],
-  "explain": "None を返す関数は -> None と書きます。",
+  "explain": "戻り値がない関数の注釈は -> None です。returnを省略した関数は実際にNoneを返します。printや保存操作など、処理を行うことが主目的の関数と、値を返す関数を区別できます。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "def log_message(message: str) -> None:\n    print(message)\nresult = log_message('OK')\nprint(result)  # None"
  },
  {
   "id": "p47",
@@ -794,10 +840,11 @@ window.PYTHON_QUESTIONS=[
    "dict(str, int)",
    "dict[str:int]"
   ],
-  "explain": "dict[キー型, 値型] の順です。",
+  "explain": "dict[str,int] はキーが文字列で値が整数の辞書を表します。型引数の順序はキー、値です。ネストした辞書なら dict[str,dict[str,int]] のように指定できます。辞書の型注釈は必須キーまでは保証しません。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "scores: dict[str, int] = {'田中': 80}\nprint(scores['田中'])  # 80"
  },
  {
   "id": "p48",
@@ -811,10 +858,11 @@ window.PYTHON_QUESTIONS=[
    "AnyType",
    "Unknown"
   ],
-  "explain": "Any は型検査で柔軟な型を示します。",
+  "explain": "Any は静的型検査でほぼ任意の型とのやり取りを許す特殊な型です。型が不明な外部ライブラリ等との境界に使えますが、濫用すると型検査の効果が薄れます。objectは任意の値を受け取れますが、型を絞らずに任意操作できるわけではありません。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "from typing import Any\ndef display(value: Any) -> None:\n    print(value)\ndisplay(123)\ndisplay('abc')"
  },
  {
   "id": "p49",
@@ -828,10 +876,11 @@ window.PYTHON_QUESTIONS=[
    "12.3456",
    "12.3"
   ],
-  "explain": ".2f は小数点以下2桁の固定小数点表示です。",
+  "explain": "f文字列の {x:.2f} はxを小数点以下2桁の固定小数点表示に変換します。12.3456は表示上12.35になります。元の数値xは変化しません。金額の厳密計算には浮動小数点の性質を考慮しDecimalも検討します。",
   "code": "x=12.3456\nprint(f\"{x:.2f}\")",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "x=12.3456\nprint(f\"{x:.2f}\")"
  },
  {
   "id": "p50",
@@ -845,10 +894,11 @@ window.PYTHON_QUESTIONS=[
    "['a,b', 'c']",
    "['a,b,c']"
   ],
-  "explain": "maxsplit=1 なので最初の区切りだけで分割します。",
+  "explain": "splitの第2引数maxsplitは分割回数です。1回だけカンマで切るため最初のaと残りb,cの2要素になります。すべて分割するsplit(',')と使い分けます。",
   "code": "print(\"a,b,c\".split(\",\",1))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "print(\"a,b,c\".split(\",\",1))"
  },
  {
   "id": "p51",
@@ -862,15 +912,16 @@ window.PYTHON_QUESTIONS=[
    "helloxy",
    "xyhelloxy"
   ],
-  "explain": "strip は指定した文字集合を両端から繰り返し除きます。",
+  "explain": "strip('xy')は文字列'xy'そのものではなく、xまたはyという文字集合を両端から繰り返し取り除きます。途中の文字は残ります。決まった接頭辞・接尾辞を取り除くならremoveprefix/removesuffixを使います。",
   "code": "print(\"xyhelloxy\".strip(\"xy\"))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "print(\"xyhelloxy\".strip(\"xy\"))"
  },
  {
   "id": "p52",
   "chapter": 6,
-  "title": "startswith",
+  "title": "endswith（末尾一致）",
   "prompt": "次のコードの実行結果は？",
   "answer": "True",
   "choices": [
@@ -879,10 +930,11 @@ window.PYTHON_QUESTIONS=[
    "csv",
    "TypeError"
   ],
-  "explain": "endswith には候補のタプルを渡せます。",
+  "explain": "endswithは末尾が指定文字列に一致するかを真偽値で返します。候補のタプルを渡すとどれかに一致すればTrueです。report.csvは.csvで終わるのでTrueです。startswithも同じ形式で先頭を判定できます。",
   "code": "print(\"report.csv\".endswith((\".csv\",\".txt\")))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "print(\"report.csv\".endswith((\".csv\",\".txt\")))"
  },
  {
   "id": "p53",
@@ -896,10 +948,11 @@ window.PYTHON_QUESTIONS=[
    "1",
    "None"
   ],
-  "explain": "search は文字列の任意の位置で最初に一致する部分を検索します。",
+  "explain": "re.searchは文字列の途中も含めて最初の一致を探します。\\d+は数字1文字以上を表し、id=123では123に一致します。戻り値はMatchまたはNoneです。group()を呼ぶ前に一致の有無を確認しましょう。",
   "code": "import re\nm=re.search(r\"\\d+\",\"id=123\")\nprint(m.group())",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import re\nm=re.search(r\"\\d+\",\"id=123\")\nprint(m.group())"
  },
  {
   "id": "p54",
@@ -913,10 +966,11 @@ window.PYTHON_QUESTIONS=[
    "True",
    "id"
   ],
-  "explain": "match は先頭から一致するかを調べるため None になります。",
+  "explain": "re.matchは文字列の先頭から照合します。id=123の先頭はiで数字ではないためNoneです。途中にある123を探すならsearch、全体が数字か検証するならfullmatchを使います。",
   "code": "import re\nprint(re.match(r\"\\d+\",\"id=123\"))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import re\nprint(re.match(r\"\\d+\",\"id=123\"))"
  },
  {
   "id": "p55",
@@ -930,10 +984,11 @@ window.PYTHON_QUESTIONS=[
    "id",
    "IndexError"
   ],
-  "explain": "(?P<名前>...) で名前を付け、group(名前)で取り出せます。",
+  "explain": "(?P<id>...)は捕捉グループにidという名前を付けます。x42の42を捕捉し、m.group('id')でその値を取得できます。複数項目を取り出す正規表現で、番号より読みやすくなります。",
   "code": "import re\nm=re.search(r\"(?P<id>\\d+)\",\"x42\")\nprint(m.group(\"id\"))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import re\nm=re.search(r\"(?P<id>\\d+)\",\"x42\")\nprint(m.group(\"id\"))"
  },
  {
   "id": "p56",
@@ -947,10 +1002,11 @@ window.PYTHON_QUESTIONS=[
    "['1', '2', '3']",
    "12"
   ],
-  "explain": "findall は重複しない一致を文字列のリストとして返します。",
+  "explain": "findallは重ならない一致を全件返します。a12b3では連続する数字のまとまり12と3が対象なので['12','3']になります。戻り値は文字列のリストですが、捕捉グループの数によって形が変わります。",
   "code": "import re\nprint(re.findall(r\"\\d+\",\"a12b3\"))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import re\nprint(re.findall(r\"\\d+\",\"a12b3\"))"
  },
  {
   "id": "p57",
@@ -964,10 +1020,11 @@ window.PYTHON_QUESTIONS=[
    "a12b3",
    "a##b#"
   ],
-  "explain": "+ は連続する1個以上の数字をまとめて一致させます。",
+  "explain": "re.sub(パターン,置換,対象)は一致部分を置き換えた文字列を返します。\\d+は数字が連続する範囲をまとめるため12と3がそれぞれ#になりa#b#です。元の文字列は変わりません。",
   "code": "import re\nprint(re.sub(r\"\\d+\",\"#\",\"a12b3\"))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import re\nprint(re.sub(r\"\\d+\",\"#\",\"a12b3\"))"
  },
  {
   "id": "p58",
@@ -981,10 +1038,11 @@ window.PYTHON_QUESTIONS=[
    "ab12",
    "AB１２"
   ],
-  "explain": "NFKC は互換文字を正規化し、全角英数字も半角化します。",
+  "explain": "unicodedata.normalize('NFKC',値)は互換文字を標準的な表現へ変換し、全角英数字なども半角化します。検索や入力揺れ対策に有用ですが、意味のある表記差も失われる場合があるため保存データへの適用は慎重にします。",
   "code": "import unicodedata as u\nprint(u.normalize(\"NFKC\",\"ＡＢ１２\"))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import unicodedata as u\nprint(u.normalize(\"NFKC\",\"ＡＢ１２\"))"
  },
  {
   "id": "p59",
@@ -998,10 +1056,11 @@ window.PYTHON_QUESTIONS=[
    "82a0",
    "0061"
   ],
-  "explain": "UTF-8では「あ」は3バイト e3 81 82 です。",
+  "explain": "encodeはstrをbytesへ変換します。UTF-8の「あ」はe3,81,82の3バイトなのでhex()でe38182になります。逆はbytes.decode('utf-8')です。CSVやHTTPで文字化けを防ぐには読み書き側の文字コードを揃えます。",
   "code": "print(\"あ\".encode(\"utf-8\").hex())",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "print(\"あ\".encode(\"utf-8\").hex())"
  },
  {
   "id": "p60",
@@ -1015,10 +1074,11 @@ window.PYTHON_QUESTIONS=[
    "format",
    "replace"
   ],
-  "explain": "join は文字列の要素を区切り文字で連結します。",
+  "explain": "区切り文字.join(イテラブル)は文字列の要素を連結します。'-'.join(['a','b','c'])はa-b-cです。joinは区切り文字側のメソッドで、整数は先にstrに変換する必要があります。",
   "code": "print(\"-\".___([\"a\",\"b\",\"c\"]))",
   "kind": "fill",
-  "alts": []
+  "alts": [],
+  "example": "print(\"-\".join([\"a\",\"b\",\"c\"]))"
  },
  {
   "id": "p61",
@@ -1032,10 +1092,11 @@ window.PYTHON_QUESTIONS=[
    "2026 12",
    "12 2026"
   ],
-  "explain": "strptime は書式指定に従って文字列を datetime に変換します。",
+  "explain": "datetime.strptime(文字列,書式)で文字列を日時へ解析します。%Yは年、%mは月、%dは日で、区切り文字も一致させます。変換結果のmonth,dayは12,4です。不正な日付や書式ではValueErrorになります。",
   "code": "from datetime import datetime\nd=datetime.strptime(\"2026/12/04\",\"%Y/%m/%d\")\nprint(d.month,d.day)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from datetime import datetime\nd=datetime.strptime(\"2026/12/04\",\"%Y/%m/%d\")\nprint(d.month,d.day)"
  },
  {
   "id": "p62",
@@ -1049,10 +1110,11 @@ window.PYTHON_QUESTIONS=[
    "26-12",
    "12-2026"
   ],
-  "explain": "strftime は日時を指定書式の文字列に変換します。",
+  "explain": "strftimeはdateやdatetimeを指定書式の文字列へ変換します。%Y-%mは4桁の年と2桁の月を表すため2026-12です。strptimeは逆方向の解析処理です。画面表示とDBの日付型を分けて扱いましょう。",
   "code": "from datetime import date\nprint(date(2026,12,4).strftime(\"%Y-%m\"))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from datetime import date\nprint(date(2026,12,4).strftime(\"%Y-%m\"))"
  },
  {
   "id": "p63",
@@ -1066,10 +1128,11 @@ window.PYTHON_QUESTIONS=[
    "30 30",
    "2 172830"
   ],
-  "explain": "seconds は日数を除く秒、total_seconds() は期間全体の秒数です。",
+  "explain": "timedeltaは日・秒・マイクロ秒に正規化されます。secondsは日数を除いた秒の部分30、total_secondsは2×86400+30=172830を返します。期間全体を秒数にするならtotal_secondsを使います。",
   "code": "from datetime import timedelta\nt=timedelta(days=2,seconds=30)\nprint(t.seconds,int(t.total_seconds()))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from datetime import timedelta\nt=timedelta(days=2,seconds=30)\nprint(t.seconds,int(t.total_seconds()))"
  },
  {
   "id": "p64",
@@ -1083,10 +1146,11 @@ window.PYTHON_QUESTIONS=[
    "-9",
    "24"
   ],
-  "explain": "astimezone は同じ瞬間を別のタイムゾーンで表します。",
+  "explain": "UTCの0時に+9時間のタイムゾーンを指定すると現地時刻は9時になります。astimezoneは同じ瞬間の表現を変える処理です。replace(tzinfo=...)はタイムゾーン情報の付け替えであって同じ変換ではありません。",
   "code": "from datetime import datetime,timezone,timedelta\nd=datetime(2026,1,1,0,tzinfo=timezone.utc)\nprint(d.astimezone(timezone(timedelta(hours=9))).hour)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from datetime import datetime,timezone,timedelta\nd=datetime(2026,1,1,0,tzinfo=timezone.utc)\nprint(d.astimezone(timezone(timedelta(hours=9))).hour)"
  },
  {
   "id": "p65",
@@ -1100,10 +1164,11 @@ window.PYTHON_QUESTIONS=[
    "常に0",
    "ValueError"
   ],
-  "explain": "aware と naive を混ぜて減算することはできません。",
+  "explain": "naiveなdatetimeはタイムゾーン情報がなく、awareなdatetimeはタイムゾーン情報を持ちます。この2種類を直接引き算することはできずTypeErrorです。Djangoでも日時比較や保存の際には両方をawareに揃えるなど設計が必要です。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "from datetime import datetime, timezone\nnaive = datetime(2026, 1, 1)\naware = datetime(2026, 1, 1, tzinfo=timezone.utc)\n# aware - naive  # TypeError"
  },
  {
   "id": "p66",
@@ -1117,10 +1182,11 @@ window.PYTHON_QUESTIONS=[
    "2",
    "-3"
   ],
-  "explain": "日付同士の差は timedelta になります。",
+  "explain": "date同士の減算はtimedeltaを返します。12月4日から12月1日を引くと3日なので.daysが3です。両端を含めた日数を数える業務要件なら必要に応じて1を加えます。",
   "code": "from datetime import date\nprint((date(2026,12,4)-date(2026,12,1)).days)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from datetime import date\nprint((date(2026,12,4)-date(2026,12,1)).days)"
  },
  {
   "id": "p67",
@@ -1134,10 +1200,11 @@ window.PYTHON_QUESTIONS=[
    "('c', 3)",
    "['c']"
   ],
-  "explain": "most_common(n) は出現回数上位の(要素, 回数)タプルのリストです。",
+  "explain": "Counterはハッシュ可能な要素の出現回数を辞書のように集計します。abbcccではa=1,b=2,c=3です。most_common(1)は頻度上位1件を(要素,回数)のタプルで返します。カテゴリの件数集計に便利です。",
   "code": "from collections import Counter\nprint(Counter(\"abbccc\").most_common(1))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from collections import Counter\nprint(Counter(\"abbccc\").most_common(1))"
  },
  {
   "id": "p68",
@@ -1151,10 +1218,11 @@ window.PYTHON_QUESTIONS=[
    "{'x': 3}",
    "KeyError"
   ],
-  "explain": "存在しないキーを [] で参照すると list() を呼んで初期値を作ります。",
+  "explain": "defaultdict(list)は未登録キーに[]でアクセスした際にlist()を呼び、空リストを辞書へ登録します。d['x'].append(3)は初期化と追加を一度に行います。通常の辞書ならキー確認やsetdefaultが必要です。",
   "code": "from collections import defaultdict\nd=defaultdict(list)\nd[\"x\"].append(3)\nprint(dict(d))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from collections import defaultdict\nd=defaultdict(list)\nd[\"x\"].append(3)\nprint(dict(d))"
  },
  {
   "id": "p69",
@@ -1168,10 +1236,11 @@ window.PYTHON_QUESTIONS=[
    "[1, 2, 3, 4]",
    "[4, 1, 2]"
   ],
-  "explain": "maxlen を超えると反対側の要素が捨てられます。",
+  "explain": "dequeは両端から効率よく追加・削除できるデータ構造です。maxlen=3で満杯の状態から右端に4を追加すると、左端の1が自動的に捨てられます。直近N件の履歴を保持する用途に使えます。",
   "code": "from collections import deque\nd=deque([1,2,3],maxlen=3)\nd.append(4)\nprint(list(d))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from collections import deque\nd=deque([1,2,3],maxlen=3)\nd.append(4)\nprint(list(d))"
  },
  {
   "id": "p70",
@@ -1185,10 +1254,11 @@ window.PYTHON_QUESTIONS=[
    "5 5",
    "TypeError"
   ],
-  "explain": "名前でも添字でもアクセスできるタプルです。",
+  "explain": "namedtupleはフィールド名を持つタプル型を作ります。P(3,5)はx=3,y=5なのでp.yが5、p[0]が3です。通常のタプルと同様にフィールドへの再代入はできません。読みやすい小さなレコードに向きます。",
   "code": "from collections import namedtuple\nP=namedtuple(\"P\",\"x y\")\np=P(3,5)\nprint(p.y,p[0])",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from collections import namedtuple\nP=namedtuple(\"P\",\"x y\")\np=P(3,5)\nprint(p.y,p[0])"
  },
  {
   "id": "p71",
@@ -1202,10 +1272,11 @@ window.PYTHON_QUESTIONS=[
    "[(1, 3), (2, 4)]",
    "[1, 3, 2, 4]"
   ],
-  "explain": "chain は複数のイテラブルを順につなげます。",
+  "explain": "chainは複数のイテラブルを順番につないで1個ずつ値を返します。最初のリストの1,2に続いて3,4が得られます。すべてを連結したリストを事前に作らず処理でき、メモリ節約にも役立ちます。",
   "code": "from itertools import chain\nprint(list(chain([1,2],[3,4])))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from itertools import chain\nprint(list(chain([1,2],[3,4])))"
  },
  {
   "id": "p72",
@@ -1219,10 +1290,11 @@ window.PYTHON_QUESTIONS=[
    "[(1, 2), ('a', 'b')]",
    "[('a', 1), ('b', 2)]"
   ],
-  "explain": "product は直積で、すべての組み合わせを順に生成します。",
+  "explain": "productは複数の入力の直積を作ります。1とa,bの組み合わせ、次に2とa,bの組み合わせの計4件です。二重forと同じ考え方で、テスト条件の総当たりなどに使えます。",
   "code": "from itertools import product\nprint(list(product([1,2],\"ab\")))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from itertools import product\nprint(list(product([1,2],\"ab\")))"
  },
  {
   "id": "p73",
@@ -1236,10 +1308,11 @@ window.PYTHON_QUESTIONS=[
    "[(1, 2), (2, 1), (1, 3)]",
    "[(1, 1), (2, 2), (3, 3)]"
   ],
-  "explain": "combinations は順序違いを区別せず、同じ位置の要素を再使用しません。",
+  "explain": "combinationsは入力の異なる位置から指定数を選びます。1,2と2,1を別に数えないので3要素から2つ選ぶ結果は3件です。順序も区別したいときはpermutationsです。",
   "code": "from itertools import combinations\nprint(list(combinations([1,2,3],2)))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from itertools import combinations\nprint(list(combinations([1,2,3],2)))"
  },
  {
   "id": "p74",
@@ -1253,10 +1326,11 @@ window.PYTHON_QUESTIONS=[
    "[('a', 2), ('b', 2)]",
    "[('a', 1), ('b', 1)]"
   ],
-  "explain": "groupby は連続する同一キーのグループを作ります。",
+  "explain": "groupbyはSQLのGROUP BYのように全体をまとめるのではなく、連続して同じキーになる部分をグループ化します。aabaではaa,b,aの3グループです。全体をキーごとにまとめたいなら事前ソートやdefaultdictを使います。",
   "code": "from itertools import groupby\nprint([(k,len(list(g))) for k,g in groupby(\"aaba\")])",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from itertools import groupby\nprint([(k,len(list(g))) for k,g in groupby(\"aaba\")])"
  },
  {
   "id": "p75",
@@ -1270,10 +1344,11 @@ window.PYTHON_QUESTIONS=[
    "[2, 4, 6]",
    "[10, 12, 14, 16]"
   ],
-  "explain": "count は10から2刻み、islice で最初の3件を取ります。",
+  "explain": "count(10,2)は10,12,14,...を無限に生成するイテレータです。islice(...,3)で最初の3件だけ取り出してからlistにします。無限イテレータを直接listに変換してはいけません。",
   "code": "from itertools import islice,count\nprint(list(islice(count(10,2),3)))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from itertools import islice,count\nprint(list(islice(count(10,2),3)))"
  },
  {
   "id": "p76",
@@ -1287,10 +1362,11 @@ window.PYTHON_QUESTIONS=[
    "[2, 3, 4]",
    "[0, 2, 5, 9]"
   ],
-  "explain": "accumulate の既定は累積和です。",
+  "explain": "accumulateはそれまでの累積結果を順に返します。2、2+3=5、5+4=9となり[2,5,9]です。合計の途中経過が必要な場面に使い、最終的な合計だけならsumがシンプルです。",
   "code": "from itertools import accumulate\nprint(list(accumulate([2,3,4])))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from itertools import accumulate\nprint(list(accumulate([2,3,4])))"
  },
  {
   "id": "p77",
@@ -1304,10 +1380,11 @@ window.PYTHON_QUESTIONS=[
    "5",
    "[2, 5, 8]"
   ],
-  "explain": "heapq は最小ヒープを扱い、heappop は最小要素を取り除きます。",
+  "explain": "heapifyはリストを最小ヒープに変えます。最小の値が先頭に来る構造ですが全体がソート済みとは限りません。heappopは最小値2を取り除いて返します。優先度付きキューや上位件数の管理に向きます。",
   "code": "import heapq\na=[8,2,5]\nheapq.heapify(a)\nprint(heapq.heappop(a))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import heapq\na=[8,2,5]\nheapq.heapify(a)\nprint(heapq.heappop(a))"
  },
  {
   "id": "p78",
@@ -1321,10 +1398,11 @@ window.PYTHON_QUESTIONS=[
    "[1, 3]",
    "[('b', 3), ('a', 1)]"
   ],
-  "explain": "itemgetter(1) は各要素のインデックス1をキーとして取得します。",
+  "explain": "sortedのkeyは各要素から比較用の値を取り出す関数です。itemgetter(1)はタプルの2番目を返すので3より1が先になりbの行が先頭に来ます。lambda x:x[1]と同様の用途です。",
   "code": "from operator import itemgetter\na=[(\"a\",3),(\"b\",1)]\nprint(sorted(a,key=itemgetter(1)))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from operator import itemgetter\na=[(\"a\",3),(\"b\",1)]\nprint(sorted(a,key=itemgetter(1)))"
  },
  {
   "id": "p79",
@@ -1338,10 +1416,11 @@ window.PYTHON_QUESTIONS=[
    "None",
    "TypeError"
   ],
-  "explain": "attrgetter は指定した属性を取り出す関数を返します。",
+  "explain": "attrgetter('score')は属性scoreを取り出す関数を返します。後ろの(a)がその関数を実行する部分で、a.scoreの7が得られます。オブジェクトのリストを属性順に並べるsortedのkeyなどに使えます。",
   "code": "from operator import attrgetter\nfrom types import SimpleNamespace\na=SimpleNamespace(score=7)\nprint(attrgetter(\"score\")(a))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from operator import attrgetter\nfrom types import SimpleNamespace\na=SimpleNamespace(score=7)\nprint(attrgetter(\"score\")(a))"
  },
  {
   "id": "p80",
@@ -1355,10 +1434,11 @@ window.PYTHON_QUESTIONS=[
    "6\n6",
    "None"
   ],
-  "explain": "同じ引数の結果がキャッシュされるので2回目は本体を実行しません。",
+  "explain": "lru_cacheは関数の引数と結果をキャッシュします。初回f(3)で本体を実行してrunを出し、同じ引数の2回目は保存済みの結果を返します。副作用のある関数や最新状態が必要な処理には慎重に使い、引数はハッシュ可能である必要があります。",
   "code": "from functools import lru_cache\n@lru_cache()\ndef f(x):\n    print(\"run\")\n    return x*2\nf(3);f(3)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from functools import lru_cache\n@lru_cache()\ndef f(x):\n    print(\"run\")\n    return x*2\nf(3);f(3)"
  },
  {
   "id": "p81",
@@ -1372,10 +1452,11 @@ window.PYTHON_QUESTIONS=[
    "[(1, 3), (2, None)]",
    "[(1, 2), (3, 0)]"
   ],
-  "explain": "長い方に合わせ、不足分を fillvalue で埋めます。",
+  "explain": "普通のzipは短い方が尽きた時点で終了します。zip_longestは長い方に合わせ、不足分をfillvalueで埋めるため(1,3),(2,0)になります。データの行数差を埋める場合に便利ですが、欠損値の意味を確認しましょう。",
   "code": "from itertools import zip_longest\nprint(list(zip_longest([1,2],[3],fillvalue=0)))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from itertools import zip_longest\nprint(list(zip_longest([1,2],[3],fillvalue=0)))"
  },
  {
   "id": "p82",
@@ -1389,10 +1470,11 @@ window.PYTHON_QUESTIONS=[
    "python",
    "None"
   ],
-  "explain": "argv[0] はスクリプト名、以降が引数です。",
+  "explain": "sys.argvは起動時のコマンドライン引数を文字列のリストで保持します。argv[0]はスクリプト名など、argv[1]が最初の利用者引数です。引数が足りないとIndexErrorになるので実用CLIではargparseを使うと検証が楽になります。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "# 実行: python app.py hello\nimport sys\nprint(sys.argv[1])  # hello"
  },
  {
   "id": "p83",
@@ -1406,10 +1488,11 @@ window.PYTHON_QUESTIONS=[
    "True True",
    "--verbose None"
   ],
-  "explain": "store_true は指定ありで True、なしで False です。",
+  "explain": "argparseはコマンドライン引数の解析を行います。action='store_true'は値を取らないフラグを定義し、--verboseがあればTrue、なければFalseです。ログ詳細表示の切替などに使えます。",
   "code": "import argparse\np=argparse.ArgumentParser()\np.add_argument(\"--verbose\",action=\"store_true\")\nprint(p.parse_args([\"--verbose\"]).verbose,p.parse_args([]).verbose)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import argparse\np=argparse.ArgumentParser()\np.add_argument(\"--verbose\",action=\"store_true\")\nprint(p.parse_args([\"--verbose\"]).verbose,p.parse_args([]).verbose)"
  },
  {
   "id": "p84",
@@ -1423,10 +1506,11 @@ window.PYTHON_QUESTIONS=[
    "LAB_TEST",
    "KeyError"
   ],
-  "explain": "getenv は環境変数の文字列値を取得します。",
+  "explain": "os.environはプロセスの環境変数を扱うマッピングです。文字列42を保存するとos.getenvで同じ文字列が得られます。数値設定は変換が必要です。秘密情報はコードに直書きせず、適切な秘密管理機構から渡すようにします。",
   "code": "import os\nos.environ[\"LAB_TEST\"]=\"42\"\nprint(os.getenv(\"LAB_TEST\"))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import os\nos.environ[\"LAB_TEST\"]=\"42\"\nprint(os.getenv(\"LAB_TEST\"))"
  },
  {
   "id": "p85",
@@ -1440,10 +1524,11 @@ window.PYTHON_QUESTIONS=[
    "sys.run",
    "os.getenv"
   ],
-  "explain": "run は CompletedProcess を返し、capture_output=True で出力を捕捉できます。",
+  "explain": "subprocess.runは外部プログラムを起動して終了まで待ちます。capture_output=Trueで標準出力・標準エラーを取得でき、text=Trueなら文字列になります。引数をリストで渡し、利用者入力をshell=Trueに渡さないことが重要です。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "import subprocess\nimport sys\nr = subprocess.run([sys.executable, '-c', 'print(42)'],\n                   capture_output=True, text=True, check=True)\nprint(r.stdout.strip())"
  },
  {
   "id": "p86",
@@ -1457,10 +1542,11 @@ window.PYTHON_QUESTIONS=[
    "StopIteration",
    "KeyboardInterrupt"
   ],
-  "explain": "SystemExit によって通常はインタープリタが終了します。",
+  "explain": "sys.exitはSystemExit例外を発生させます。通常は捕捉されずプロセスを終了しますが、finallyなどの後始末は実行され得ます。終了コード0は成功、非ゼロは失敗を表す慣例です。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "import sys\n# 終了コードを返す例\nsys.exit(0)"
  },
  {
   "id": "p87",
@@ -1474,10 +1560,11 @@ window.PYTHON_QUESTIONS=[
    "os.chdir()",
    "os.path.basename()"
   ],
-  "explain": "getcwd は現在の作業ディレクトリを文字列で返します。",
+  "explain": "os.getcwd()は現在の作業ディレクトリを返します。スクリプトが置かれている場所と一致するとは限りません。相対パスの基準なので、ファイルが見つからないときに確認します。pathlibではPath.cwd()も使えます。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "import os\nfrom pathlib import Path\nprint(os.getcwd())\nprint(Path.cwd())"
  },
  {
   "id": "p88",
@@ -1491,10 +1578,11 @@ window.PYTHON_QUESTIONS=[
    "report.csv report csv",
    "/tmp report .csv"
   ],
-  "explain": "name はファイル名、stem は拡張子なし、suffix はドット付き拡張子です。",
+  "explain": "Path系のオブジェクトはパスを構成要素に分けられます。nameは最後のファイル名report.csv、stemは最後の拡張子を除くreport、suffixは.csvです。PurePosixPathはファイルシステムへアクセスせずPOSIX形式のパスを扱います。",
   "code": "from pathlib import PurePosixPath\np=PurePosixPath(\"/tmp/report.csv\")\nprint(p.name,p.stem,p.suffix)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from pathlib import PurePosixPath\np=PurePosixPath(\"/tmp/report.csv\")\nprint(p.name,p.stem,p.suffix)"
  },
  {
   "id": "p89",
@@ -1508,10 +1596,11 @@ window.PYTHON_QUESTIONS=[
    "data/a.txt",
    "TypeError"
   ],
-  "explain": "pathlib の / はパスを結合します。",
+  "explain": "pathlibの / はパスの構成要素を結合する演算子です。/tmpにdata、a.txtをつなぐと/tmp/data/a.txtになります。OSに応じてPathが区切りを処理します。ただし右側に絶対パスを渡すと左側が無視される場合があります。",
   "code": "from pathlib import PurePosixPath\nprint(PurePosixPath(\"/tmp\") / \"data\" / \"a.txt\")",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from pathlib import PurePosixPath\nprint(PurePosixPath(\"/tmp\") / \"data\" / \"a.txt\")"
  },
  {
   "id": "p90",
@@ -1525,10 +1614,11 @@ window.PYTHON_QUESTIONS=[
    "r",
    "x"
   ],
-  "explain": "a は追記、w は切り詰め、r は読み取り、x は新規作成です。",
+  "explain": "openの'a'は追記モードで、既存の内容を消さず末尾へ書き込みます。'w'は開いた時に内容を切り詰め、'r'は読み取り、'x'は存在するファイルを上書きせず新規作成です。更新前にモードを確認しましょう。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "with open('log.txt', 'a', encoding='utf-8') as f:\n    f.write('処理完了\\n')"
  },
  {
   "id": "p91",
@@ -1542,10 +1632,11 @@ window.PYTHON_QUESTIONS=[
    "False",
    "FileNotFoundError"
   ],
-  "explain": "TemporaryDirectory は with 終了時にディレクトリを削除します。",
+  "explain": "TemporaryDirectoryは一時ディレクトリを作り、with終了時にその中身も含めて原則削除します。with内部ではファイルを作ってlabを読めますが、外ではexistsがFalseです。テストで本物のファイルを汚さずに処理を確認できます。",
   "code": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as d:\n    p=Path(d)/\"a.txt\"\n    p.write_text(\"lab\",encoding=\"utf-8\")\n    print(p.read_text(encoding=\"utf-8\"))\nprint(p.exists())",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from tempfile import TemporaryDirectory\nfrom pathlib import Path\nwith TemporaryDirectory() as d:\n    p=Path(d)/\"a.txt\"\n    p.write_text(\"lab\",encoding=\"utf-8\")\n    print(p.read_text(encoding=\"utf-8\"))\nprint(p.exists())"
  },
  {
   "id": "p92",
@@ -1559,10 +1650,11 @@ window.PYTHON_QUESTIONS=[
    "os.mkdir",
    "pathlib.Path.touch"
   ],
-  "explain": "copytree はディレクトリを再帰的にコピーします。",
+  "explain": "shutil.copytreeはディレクトリ配下を再帰的にコピーします。ファイルだけならcopyやcopy2を使います。コピー先が既にある場合は既定でエラーになるため、上書き可否やディスク容量を確認しましょう。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "import shutil\n# コピー先が存在しない場合\nshutil.copytree('source', 'backup')"
  },
  {
   "id": "p93",
@@ -1576,10 +1668,11 @@ window.PYTHON_QUESTIONS=[
    "ファイルを削除",
    "Pythonコードを実行"
   ],
-  "explain": "glob はパターンで列挙。再帰検索には rglob などを利用します。",
+  "explain": "Path.glob('*.py')は現在のPath直下で.pyに一致するパスを列挙します。サブディレクトリも探すならrglob('*.py')やglob('**/*.py')です。結果は反復可能で、順序が必要ならsortedで明示します。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "from pathlib import Path\nfor p in Path('.').glob('*.py'):\n    print(p.name)"
  },
  {
   "id": "p94",
@@ -1593,10 +1686,11 @@ window.PYTHON_QUESTIONS=[
    "True null",
    "TypeError"
   ],
-  "explain": "JSON の true/null は Python の True/None に変換されます。",
+  "explain": "json.loadsはJSON文字列をPythonのオブジェクトに変換します。JSONのtrueはTrue、nullはNoneになります。辞書、リスト、文字列、数値などに変換されますが、JSONに存在しないPython固有型はそのまま表現できません。",
   "code": "import json\nx=json.loads('{\"a\": true, \"b\": null}')\nprint(x[\"a\"],x[\"b\"])",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import json\nx=json.loads('{\"a\": true, \"b\": null}')\nprint(x[\"a\"],x[\"b\"])"
  },
  {
   "id": "p95",
@@ -1610,10 +1704,11 @@ window.PYTHON_QUESTIONS=[
    "{\"x\": 3}",
    "x=3"
   ],
-  "explain": "dumps は JSON 文字列を返し、separators で区切りを指定します。",
+  "explain": "json.dumpsはPythonオブジェクトをJSON文字列にします。separators=(',',':')で要素間とキー値間の余分な空白をなくすため{\"x\":3}となります。ファイルに直接書く場合はdump、文字列ならdumpsです。",
   "code": "import json\nprint(json.dumps({\"x\":3},separators=(\",\",\":\")))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import json\nprint(json.dumps({\"x\":3},separators=(\",\",\":\")))"
  },
  {
   "id": "p96",
@@ -1627,10 +1722,11 @@ window.PYTHON_QUESTIONS=[
    "a,2",
    "('a', '2')"
   ],
-  "explain": "csv.reader は既定で各列を文字列とするリストを返します。",
+  "explain": "csv.readerはCSVの行を列ごとの文字列リストに変換します。StringIOでファイルのように文字列を渡し、nextで最初の行を取ります。2も文字列なので数値として使うにはint等で変換します。",
   "code": "import csv,io\nr=csv.reader(io.StringIO(\"a,2\\nb,3\\n\"))\nprint(next(r))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import csv,io\nr=csv.reader(io.StringIO(\"a,2\\nb,3\\n\"))\nprint(next(r))"
  },
  {
   "id": "p97",
@@ -1644,10 +1740,11 @@ window.PYTHON_QUESTIONS=[
    "score",
    "KeyError"
   ],
-  "explain": "先頭行をキーに使い、各行を辞書として返します。値は文字列です。",
+  "explain": "DictReaderは既定で先頭行を列名とし、次の行を辞書へ変換します。next(r)['score']は文字列'9'です。printでは引用符が出ないので数値と見分けにくい点に注意します。ヘッダの存在と値の型を検証しましょう。",
   "code": "import csv,io\nr=csv.DictReader(io.StringIO(\"name,score\\nA,9\\n\"))\nprint(next(r)[\"score\"])",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import csv,io\nr=csv.DictReader(io.StringIO(\"name,score\\nA,9\\n\"))\nprint(next(r)[\"score\"])"
  },
  {
   "id": "p98",
@@ -1661,10 +1758,11 @@ window.PYTHON_QUESTIONS=[
    "str port",
    "TypeError"
   ],
-  "explain": "通常アクセスでは文字列、getint は整数として取得します。",
+  "explain": "ConfigParserはINI形式のセクションと設定値を読み込みます。通常のアクセスではportは文字列ですが、getintで8000という整数になります。getbooleanもあり、環境ごとの設定を型付きで取り出せます。",
   "code": "import configparser\nc=configparser.ConfigParser()\nc.read_string(\"[app]\\nport=8000\\n\")\nprint(type(c[\"app\"][\"port\"]).__name__,c.getint(\"app\",\"port\"))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import configparser\nc=configparser.ConfigParser()\nc.read_string(\"[app]\\nport=8000\\n\")\nprint(type(c[\"app\"][\"port\"]).__name__,c.getint(\"app\",\"port\"))"
  },
  {
   "id": "p99",
@@ -1678,10 +1776,11 @@ window.PYTHON_QUESTIONS=[
    "dump",
    "dumps"
   ],
-  "explain": "loads は文字列を Python オブジェクトに変換します。",
+  "explain": "json.loadsはJSON形式の文字列からPythonオブジェクトを作ります。'[4,5]'はリスト[4,5]になり[0]が4です。json.loadはファイルを直接読み、dumpsはPythonからJSON文字列への逆変換です。",
   "code": "import json\nprint(json.___(\"[4,5]\")[0])",
   "kind": "fill",
-  "alts": []
+  "alts": [],
+  "example": "import json\nprint(json.loads(\"[4,5]\")[0])"
  },
  {
   "id": "p100",
@@ -1695,10 +1794,11 @@ window.PYTHON_QUESTIONS=[
    "q=a b;n=2",
    "{\"q\":\"a b\",\"n\":2}"
   ],
-  "explain": "urlencode は既定で空白を + にしてクエリ文字列を作ります。",
+  "explain": "urlencodeは辞書などのキーと値をURLクエリ文字列に変換します。空白は既定で+になり、項目は&でつながります。利用者入力を手作業で連結せず適切にエンコードすると、&や=を含む値も正しく送れます。",
   "code": "from urllib.parse import urlencode\nprint(urlencode({\"q\":\"a b\",\"n\":2}))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from urllib.parse import urlencode\nprint(urlencode({\"q\":\"a b\",\"n\":2}))"
  },
  {
   "id": "p101",
@@ -1712,10 +1812,11 @@ window.PYTHON_QUESTIONS=[
    "a%20b%2Fc",
    "a b/c"
   ],
-  "explain": "quote は空白を %20 にし、既定で / はそのまま残します。",
+  "explain": "quoteはURLで安全でない文字をパーセントエンコードします。空白は%20になり、既定のsafe='/'によりスラッシュは残ります。パスの1区間としてスラッシュも変換したい場合はsafe=''を指定します。",
   "code": "from urllib.parse import quote\nprint(quote(\"a b/c\"))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from urllib.parse import quote\nprint(quote(\"a b/c\"))"
  },
  {
   "id": "p102",
@@ -1729,10 +1830,11 @@ window.PYTHON_QUESTIONS=[
    "http /a q=1",
    "https /a #top"
   ],
-  "explain": "scheme、path、fragment は別々の属性として取得できます。",
+  "explain": "urlparseはURLをscheme、netloc、path、query、fragmentなどに分解します。この例ではhttps、/a、topが指定属性から取得されます。URLの構造を手動splitで処理するより明確ですが、入力URLの安全性検証は別途必要です。",
   "code": "from urllib.parse import urlparse\nu=urlparse(\"https://example.com/a?q=1#top\")\nprint(u.scheme,u.path,u.fragment)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from urllib.parse import urlparse\nu=urlparse(\"https://example.com/a?q=1#top\")\nprint(u.scheme,u.path,u.fragment)"
  },
  {
   "id": "p103",
@@ -1746,10 +1848,11 @@ window.PYTHON_QUESTIONS=[
    "{'x': [1, 2]}",
    "[('x', '1'), ('x', '2')]"
   ],
-  "explain": "parse_qs は各キーの値を文字列のリストで返します。",
+  "explain": "parse_qsはクエリ文字列を辞書に変換し、同じキーの値をリストにまとめます。xが2回出るため{'x':['1','2']}になります。値は文字列で、空の値は既定で無視されるため必要ならkeep_blank_values=Trueを使います。",
   "code": "from urllib.parse import parse_qs\nprint(parse_qs(\"x=1&x=2\"))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from urllib.parse import parse_qs\nprint(parse_qs(\"x=1&x=2\"))"
  },
  {
   "id": "p104",
@@ -1763,10 +1866,11 @@ window.PYTHON_QUESTIONS=[
    "Lab None",
    "TypeError"
   ],
-  "explain": "EmailMessage はヘッダと本文を扱います。",
+  "explain": "EmailMessageはメールのヘッダと本文を構築するオブジェクトです。SubjectにLab、本文にhelloを設定し、get_contentで取得します。メールを構築するだけで送信はされません。実際の送信にはSMTP等の仕組みが別途必要です。",
   "code": "from email.message import EmailMessage\nm=EmailMessage()\nm[\"Subject\"]=\"Lab\"\nm.set_content(\"hello\")\nprint(m[\"Subject\"],m.get_content().strip())",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from email.message import EmailMessage\nm=EmailMessage()\nm[\"Subject\"]=\"Lab\"\nm.set_content(\"hello\")\nprint(m[\"Subject\"],m.get_content().strip())"
  },
  {
   "id": "p105",
@@ -1780,10 +1884,11 @@ window.PYTHON_QUESTIONS=[
    "urllib.parse.urlencode",
    "http.urlopen"
   ],
-  "explain": "urlopen はURLを開きます。実際のネット通信はこの教材では実行しません。",
+  "explain": "urllib.request.urlopenはHTTP等のURLを開き応答を取得する標準ライブラリの関数です。withで閉じ、timeoutを指定し、通信例外やHTTPエラーを処理します。教材ではネットワークを実際には呼び出しません。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "from urllib.request import urlopen\n# 通信が許可された環境で実行\nwith urlopen('https://example.com', timeout=5) as r:\n    print(r.status)"
  },
  {
   "id": "p106",
@@ -1797,10 +1902,11 @@ window.PYTHON_QUESTIONS=[
    "tearDown",
    "__test__"
   ],
-  "explain": "setUp はテストごと、setUpClass はクラスごとに呼ばれます。",
+  "explain": "unittest.TestCaseのsetUpは各テストメソッドの直前に実行されます。setUpClassはクラス全体の開始時に1回だけ実行するクラスメソッドです。毎回初期状態が必要なデータと、共有してよい高価な準備を区別します。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "import unittest\nclass TestCalc(unittest.TestCase):\n    def setUp(self):\n        self.values = [1, 2]\n    def test_sum(self):\n        self.assertEqual(sum(self.values), 3)"
  },
  {
   "id": "p107",
@@ -1814,10 +1920,11 @@ window.PYTHON_QUESTIONS=[
    "assertTrue",
    "assertIsNone"
   ],
-  "explain": "with self.assertRaises(ValueError): などで期待する例外を検証します。",
+  "explain": "assertRaisesは指定した例外が発生することを確認するテスト用メソッドです。with self.assertRaises(ValueError)内で処理を実行し、例外がなければテスト失敗になります。正常系だけでなく不正入力の仕様もテストしましょう。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "import unittest\nclass TestInput(unittest.TestCase):\n    def test_invalid(self):\n        with self.assertRaises(ValueError):\n            int('abc')"
  },
  {
   "id": "p108",
@@ -1831,10 +1938,11 @@ window.PYTHON_QUESTIONS=[
    "7 0",
    "None 1"
   ],
-  "explain": "return_value は戻り値、call_count は呼び出し回数です。",
+  "explain": "Mockは実物の代わりに使えるテスト用オブジェクトです。return_value=7で呼び出し結果を固定し、m(3)で呼ぶと7を返してcall_countが1になります。外部APIなどへの依存を切り離してテストできます。",
   "code": "from unittest.mock import Mock\nm=Mock(return_value=7)\nprint(m(3),m.call_count)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from unittest.mock import Mock\nm=Mock(return_value=7)\nprint(m(3),m.call_count)"
  },
  {
   "id": "p109",
@@ -1848,10 +1956,11 @@ window.PYTHON_QUESTIONS=[
    "4 4",
    "[2, 4]"
   ],
-  "explain": "side_effect にイテラブルを与えると順に値を返します。",
+  "explain": "side_effectにリストを渡すと、Mockを呼ぶごとに先頭から値を返します。最初は2、次は4です。使い切るとStopIterationになります。例外や関数も指定でき、通信失敗からの回復などを模擬できます。",
   "code": "from unittest.mock import Mock\nm=Mock(side_effect=[2,4])\nprint(m(),m())",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from unittest.mock import Mock\nm=Mock(side_effect=[2,4])\nprint(m(),m())"
  },
  {
   "id": "p110",
@@ -1865,10 +1974,11 @@ window.PYTHON_QUESTIONS=[
    "builtins.fetch",
    "fetch.app"
   ],
-  "explain": "patch は定義元ではなく、テスト対象が名前を参照する場所に適用します。",
+  "explain": "patchは対象コードが実際に名前を検索する場所を置き換えます。appがfrom services import fetchとした場合、app内にfetchの参照があるためapp.fetchをpatchします。定義元services.fetchだけを置き換えても既存参照に影響しないことがあります。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "# app.py: from services import fetch\nfrom unittest.mock import patch\n# 実際に app モジュールがある環境で使用\nwith patch('app.fetch', return_value=42):\n    pass"
  },
  {
   "id": "p111",
@@ -1882,10 +1992,11 @@ window.PYTHON_QUESTIONS=[
    "2",
    "TypeError"
   ],
-  "explain": "assert_called_once は呼び出しが厳密に1回であることを検証します。",
+  "explain": "assert_called_onceはMockが厳密に1回呼ばれたことを確認します。この例ではmが2回呼ばれるためAssertionErrorとなりfailを表示します。呼び出し引数も検証する場合はassert_called_once_withを使います。",
   "code": "from unittest.mock import Mock\nm=Mock()\nm(1);m(2)\ntry:\n    m.assert_called_once()\nexcept AssertionError:\n    print(\"fail\")",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from unittest.mock import Mock\nm=Mock()\nm(1);m(2)\ntry:\n    m.assert_called_once()\nexcept AssertionError:\n    print(\"fail\")"
  },
  {
   "id": "p112",
@@ -1899,10 +2010,11 @@ window.PYTHON_QUESTIONS=[
    "test",
    "unittest"
   ],
-  "explain": "doctest.testmod はモジュールの docstring 内の対話例を検証します。",
+  "explain": "doctestはdocstringに書いた対話型の実行例（>>>）を実行し、期待出力と比較します。testmod()はモジュールを対象にテストします。設問では関数の__name__を読んでいるだけなのでtestmodと表示されます。",
   "code": "import doctest\nprint(doctest.testmod.__name__)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import doctest\nprint(doctest.testmod.__name__)"
  },
  {
   "id": "p113",
@@ -1916,10 +2028,11 @@ window.PYTHON_QUESTIONS=[
    "python -m unittest json",
    "python -m pdb json"
   ],
-  "explain": "pydoc はモジュールやオブジェクトのドキュメントを表示します。",
+  "explain": "python -m pydoc jsonはjsonモジュールの公開情報やdocstringなどを表示します。実際のインストール環境で関数の使い方を確認できます。Python内ではhelp(json.loads)のように個別関数の説明を参照できます。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "# ターミナル\npython -m pydoc json\n# Python内\n# import json; help(json.loads)"
  },
  {
   "id": "p114",
@@ -1933,10 +2046,11 @@ window.PYTHON_QUESTIONS=[
    "assertIn",
    "assertRaises"
   ],
-  "explain": "assertEqual は == 相当の等価性、assertIs は同一性です。",
+  "explain": "assertEqual(a,b)は値が等しいことを確認し、assertIs(a,b)は同じオブジェクトか確認します。リスト[1]と別のリスト[1]は値が等しくても同一ではありません。失敗時の情報が分かりやすい専用assertを使いましょう。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "import unittest\na = [1]; b = [1]\ncase = unittest.TestCase()\ncase.assertEqual(a, b)\ncase.assertIsNot(a, b)"
  },
  {
   "id": "p115",
@@ -1950,10 +2064,11 @@ window.PYTHON_QUESTIONS=[
    "c",
    "q"
   ],
-  "explain": "n (next) は現在のフレームで次の行へ進み、s (step) は関数内部にも入ります。",
+  "explain": "pdbのnは現在のフレームの次の行まで進み、通常は呼び出した関数の内部で止まりません。sは内部へステップインします。pで変数を表示し、cで実行を再開できます。ループや関数の実行順を確認するのに便利です。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "x = 3\nbreakpoint()  # pdbで n, s, p x, c を試す\nprint(x + 1)"
  },
  {
   "id": "p116",
@@ -1967,10 +2082,11 @@ window.PYTHON_QUESTIONS=[
    "pdb()",
    "pause()"
   ],
-  "explain": "breakpoint() は既定で pdb を起動します。",
+  "explain": "breakpoint()は既定でデバッガpdbを起動し、そこで処理を一時停止します。変数を調べながら次の行へ進めます。環境設定で挙動を変えられるため、本番コードに残さないようにしましょう。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "def double(x):\n    breakpoint()\n    return x * 2\nprint(double(4))"
  },
  {
   "id": "p117",
@@ -1984,10 +2100,11 @@ window.PYTHON_QUESTIONS=[
    "DEBUG",
    "NOTSET"
   ],
-  "explain": "DEBUG < INFO < WARNING < ERROR < CRITICAL の順です。",
+  "explain": "loggingの重要度はDEBUG、INFO、WARNING、ERROR、CRITICALの順に高くなります。ERRORは処理の失敗などを示します。設定したレベル以上のログを出すことで、必要な情報を選別できます。ログ出力自体は例外を発生させません。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "import logging\nlogging.basicConfig(level=logging.WARNING)\nlogging.info('開始')\nlogging.error('失敗')"
  },
  {
   "id": "p118",
@@ -2001,10 +2118,11 @@ window.PYTHON_QUESTIONS=[
    "30 40",
    "INFO WARNING"
   ],
-  "explain": "INFO=20、WARNING=30です。",
+  "explain": "loggingの各レベルは整数で定義され、INFOは20、WARNINGは30です。レベルが高いほど重大な事象を表します。たとえばWARNINGを閾値にすると通常INFOは出力されません。ロガーやハンドラーの設定も関係します。",
   "code": "import logging\nprint(logging.INFO,logging.WARNING)",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import logging\nprint(logging.INFO,logging.WARNING)"
  },
  {
   "id": "p119",
@@ -2018,10 +2136,11 @@ window.PYTHON_QUESTIONS=[
    "argparse",
    "doctest"
   ],
-  "explain": "timeit は反復実行で処理時間を測定するためのモジュールです。",
+  "explain": "timeitは短い処理を繰り返して実行時間を測る標準ライブラリです。単発の測定よりばらつきの影響を抑えやすくなります。セットアップと測定部分を分け、同じ条件で複数回比較します。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "import timeit\nprint(timeit.timeit('sum(range(100))', number=1000))"
  },
  {
   "id": "p120",
@@ -2035,10 +2154,11 @@ window.PYTHON_QUESTIONS=[
    "s",
    "p"
   ],
-  "explain": "c (continue) で実行を再開します。",
+  "explain": "pdbのcはcontinueの略で、次のブレークポイントまたは処理終了まで実行を再開します。nは次の行、sは関数内へ進む操作です。必要な箇所だけ停止させてデバッグすると効率的です。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "# pdbプロンプトで入力\n# (Pdb) p x\n# (Pdb) c"
  },
  {
   "id": "p121",
@@ -2052,10 +2172,11 @@ window.PYTHON_QUESTIONS=[
    "128",
    "256"
   ],
-  "explain": "SHA-256 は256ビット=32バイト。16進文字列は64文字です。",
+  "explain": "SHA-256のハッシュ値は256ビット=32バイトです。hexdigestは1バイトを2桁の16進文字に変換するので64文字になります。ハッシュは暗号化と違い元に戻す仕組みではありません。パスワード保存には専用の低速ハッシュを使います。",
   "code": "import hashlib\nprint(len(hashlib.sha256(b\"lab\").hexdigest()))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import hashlib\nprint(len(hashlib.sha256(b\"lab\").hexdigest()))"
  },
  {
   "id": "p122",
@@ -2069,10 +2190,11 @@ window.PYTHON_QUESTIONS=[
    "math",
    "statistics"
   ],
-  "explain": "secrets は暗号学的に安全な乱数を利用します。",
+  "explain": "secretsは認証トークンなどに適した暗号学的乱数を生成します。randomはシミュレーション等に向き、セキュリティ目的では不適切です。secrets.token_urlsafeで推測困難な文字列を生成できます。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "import secrets\ntoken = secrets.token_urlsafe(32)\nprint(len(token))"
  },
  {
   "id": "p123",
@@ -2086,10 +2208,11 @@ window.PYTHON_QUESTIONS=[
    "operator.eq",
    "random.compare"
   ],
-  "explain": "compare_digest は内容による比較時間の差を抑えるための関数です。",
+  "explain": "hmac.compare_digestは比較時間から内容を推測する攻撃への対策を意図した比較関数です。HMACの受信値と計算値を比較するときに使います。両引数の型を揃え、署名の計算や秘密鍵管理も適切に行う必要があります。",
   "code": "",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "import hmac\nprint(hmac.compare_digest('abc', 'abc'))  # True"
  },
  {
   "id": "p124",
@@ -2103,10 +2226,11 @@ window.PYTHON_QUESTIONS=[
    "[1, 10]",
    "[2, 7]"
   ],
-  "explain": "map はイテラブルの各要素に関数を適用します。",
+  "explain": "fは引数xを2倍にして返す関数です。mapにfそのものを渡すと1と5が順にxへ入り、f(1)=2、f(5)=10です。listで結果を取り出します。f()と書くとその場で実行してしまう点に注意します。",
   "code": "def f(x):\n    return x*2\nprint(list(map(f,[1,5])))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "def f(x):\n    return x*2\nprint(list(map(f,[1,5])))"
  },
  {
   "id": "p125",
@@ -2120,10 +2244,11 @@ window.PYTHON_QUESTIONS=[
    "[1, 28]",
    "[4, 11]"
   ],
-  "explain": "map はイテラブルの各要素に関数を適用します。",
+  "explain": "mapの第一引数は実行する関数、第二引数は対象データです。f(1)は4、f(7)は28なので結果は[4,28]です。mapは遅延評価するためlistやforで消費した時点で処理が行われます。",
   "code": "def f(x):\n    return x*4\nprint(list(map(f,[1,7])))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "def f(x):\n    return x*4\nprint(list(map(f,[1,7])))"
  },
  {
   "id": "p126",
@@ -2137,10 +2262,11 @@ window.PYTHON_QUESTIONS=[
    "[1, 54]",
    "[6, 15]"
   ],
-  "explain": "map はイテラブルの各要素に関数を適用します。",
+  "explain": "f(x)の中ではx*6が計算されます。map(f,[1,9])では1と9を順に代入するので6と54になります。内包表記 [f(x) for x in [1,9]] と同じ結果を得られます。",
   "code": "def f(x):\n    return x*6\nprint(list(map(f,[1,9])))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "def f(x):\n    return x*6\nprint(list(map(f,[1,9])))"
  },
  {
   "id": "p127",
@@ -2154,10 +2280,11 @@ window.PYTHON_QUESTIONS=[
    "[1, 24]",
    "[3, 11]"
   ],
-  "explain": "map はイテラブルの各要素に関数を適用します。",
+  "explain": "mapはリスト全体を一度にfへ渡すのではなく、1と8を1件ずつ渡します。それぞれ3倍の3、24になりlistでまとめます。関数の入力と出力を一つずつ追うと処理を理解できます。",
   "code": "def f(x):\n    return x*3\nprint(list(map(f,[1,8])))",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "def f(x):\n    return x*3\nprint(list(map(f,[1,8])))"
  },
  {
   "id": "p128",
@@ -2171,10 +2298,11 @@ window.PYTHON_QUESTIONS=[
    "1 OPEN",
    "OPEN OPEN"
   ],
-  "explain": "nameは名前、valueは値。",
+  "explain": "Enumは選択肢を名前付きの定数として定義するクラスです。S.OPENはメンバーで、.nameがOPEN、.valueが1です。予約状態などを数値のまま扱うより意味が明確になり、許可された状態を表現できます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from enum import Enum\nclass S(Enum):\n    OPEN = 1\n    CLOSED = 2\nprint(S.OPEN.name, S.OPEN.value)"
  },
  {
   "id": "p129",
@@ -2188,10 +2316,11 @@ window.PYTHON_QUESTIONS=[
    "2",
    "KeyError"
   ],
-  "explain": "値でメンバーを取得。未定義値はValueError。",
+  "explain": "Enumクラスを値で呼び出すと対応するメンバーを取得できます。S(2)はS.CLOSEDなので.nameがCLOSEDです。未定義の値はValueErrorとなるため、外部入力を状態へ変換するときに検証できます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from enum import Enum\nclass S(Enum):\n    OPEN = 1\n    CLOSED = 2\nprint(S(2).name)"
  },
  {
   "id": "p130",
@@ -2205,10 +2334,11 @@ window.PYTHON_QUESTIONS=[
    "C.RED",
    "TypeError"
   ],
-  "explain": "角括弧は名前で検索する。",
+  "explain": "Enumのメンバー名から取得するときはC['RED']と角括弧を使います。取得したC.REDの.valueは1です。値から探すC(1)と異なり、存在しない名前ではKeyErrorになります。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from enum import Enum\nclass C(Enum):\n    RED = 1\nprint(C['RED'].value)"
  },
  {
   "id": "p131",
@@ -2222,10 +2352,11 @@ window.PYTHON_QUESTIONS=[
    "['B', 'C']",
    "ValueError"
   ],
-  "explain": "同値のBはAの別名となり、通常の列挙から除外される。",
+  "explain": "Enumで同じ値を割り当てると後の名前Bは最初のAの別名になります。通常のfor列挙では正規メンバーA,Cだけが対象です。重複を禁止するなら@uniqueを使えます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from enum import Enum\nclass S(Enum):\n    A = 1\n    B = 1\n    C = 2\nprint([x.name for x in S])"
  },
  {
   "id": "p132",
@@ -2239,10 +2370,11 @@ window.PYTHON_QUESTIONS=[
    "200",
    "TypeError"
   ],
-  "explain": "通常のEnumは整数と等しくない。",
+  "explain": "通常のEnumは整数を値として保持していてもメンバーそのものは整数ではありません。S.OKと200の比較はFalseです。数値を比較するならS.OK.valueを参照します。状態と生の数値を区別する設計に向きます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from enum import Enum\nclass S(Enum):\n    OK = 200\nprint(S.OK == 200)"
  },
  {
   "id": "p133",
@@ -2256,10 +2388,11 @@ window.PYTHON_QUESTIONS=[
    "200",
    "TypeError"
   ],
-  "explain": "IntEnumはintの性質を持つ。",
+  "explain": "IntEnumは整数としても振る舞うEnumです。S.OKは値200と等しくなるためTrueです。既存の数値APIとの互換性が必要なときに便利ですが、異なるIntEnumの値同士も等しくなり得る点に注意します。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from enum import IntEnum\nclass S(IntEnum):\n    OK = 200\nprint(S.OK == 200)"
  },
  {
   "id": "p134",
@@ -2273,10 +2406,11 @@ window.PYTHON_QUESTIONS=[
    "0",
    "HIGH"
   ],
-  "explain": "通常のEnumでautoは1から割り当てる。",
+  "explain": "auto()はEnumの値を自動生成します。通常のEnumで全メンバーをautoにしたこの例ではLOW=1、HIGH=2です。外部DBやAPIの固定コードと対応させる場合は値を明示して変更によるずれを避けます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from enum import Enum, auto\nclass S(Enum):\n    LOW = auto()\n    HIGH = auto()\nprint(S.HIGH.value)"
  },
  {
   "id": "p135",
@@ -2290,10 +2424,11 @@ window.PYTHON_QUESTIONS=[
    "None {'a': None}",
    "KeyError"
   ],
-  "explain": "getではdefault_factoryが呼ばれない。",
+  "explain": "defaultdictのdefault_factoryは未登録キーへの[]アクセス時に呼ばれます。get('a')は通常の辞書と同じくNoneを返し、キーも作りません。読み取りだけで辞書を変えたくない場合にgetが役立ちます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from collections import defaultdict\nd = defaultdict(list)\nprint(d.get('a'), dict(d))"
  },
  {
   "id": "p136",
@@ -2307,10 +2442,11 @@ window.PYTHON_QUESTIONS=[
    "{'a': 2}",
    "KeyError"
   ],
-  "explain": "int()の初期値は0。",
+  "explain": "defaultdict(int)は新しいキーへアクセスするとint()の0を入れます。a→1、b→1、a→2と加算するため{'a':2,'b':1}です。頻度集計にはCounterも使えます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from collections import defaultdict\nd = defaultdict(int)\nfor x in 'aba':\n    d[x] += 1\nprint(dict(d))"
  },
  {
   "id": "p137",
@@ -2324,10 +2460,11 @@ window.PYTHON_QUESTIONS=[
    "[1, 2, 3]",
    "1"
   ],
-  "explain": "キー別に独立したリストを持つ。",
+  "explain": "defaultdict(list)は未登録キーごとに独立した空リストを作ります。aに1、bに2、aに3が追加されるのでaの値は[1,3]です。部署別の予約一覧などグループ分けに向きます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from collections import defaultdict\nd = defaultdict(list)\nfor k, v in [('a', 1), ('b', 2), ('a', 3)]:\n    d[k].append(v)\nprint(d['a'])"
  },
  {
   "id": "p138",
@@ -2341,10 +2478,11 @@ window.PYTHON_QUESTIONS=[
    "{'a': 2}",
    "{}"
   ],
-  "explain": "減算演算子では正のカウントだけを残す。",
+  "explain": "Counterの-演算子は各要素の回数を引き、結果が正の項目だけ残します。aは2-1=1、bは1-2=-1なのでaだけが残ります。負の回数も保持したい場合はsubtractメソッドとの違いに注意します。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from collections import Counter\nprint(dict(Counter('aab') - Counter('abb')))"
  },
  {
   "id": "p139",
@@ -2358,10 +2496,11 @@ window.PYTHON_QUESTIONS=[
    "('a', 3)",
    "{'a': 3}"
   ],
-  "explain": "頻度上位のタプルのリストを返す。",
+  "explain": "Counter('abbaa')はaが3回、bが2回と数えます。most_common(1)で最も多い1件だけを(要素,回数)の組として取り出すため[('a',3)]です。頻度上位を取得する標準的な方法です。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from collections import Counter\nprint(Counter('abbaa').most_common(1))"
  },
  {
   "id": "p140",
@@ -2375,10 +2514,11 @@ window.PYTHON_QUESTIONS=[
    "[1, 2, 3]",
    "IndexError"
   ],
-  "explain": "満杯なら反対側が落ちる。",
+  "explain": "maxlen=2のdequeが[1,2]で満杯のとき右端に3を追加すると、左端1が自動的に外れます。結果は[2,3]です。通常のlistのように手動で古い値を削除する必要がありません。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from collections import deque\nd = deque([1, 2], maxlen=2)\nd.append(3)\nprint(list(d))"
  },
  {
   "id": "p141",
@@ -2392,10 +2532,11 @@ window.PYTHON_QUESTIONS=[
    "[1, 2, 3]",
    "[3, 2, 1]"
   ],
-  "explain": "正の回転は右方向。",
+  "explain": "rotate(1)はdequeの右端の要素を左端へ1個移す操作です。[1,2,3]なら[3,1,2]になります。負の値は逆方向へ回転させます。循環する順番やラウンドロビンの処理に使えます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from collections import deque\nd = deque([1, 2, 3])\nd.rotate(1)\nprint(list(d))"
  },
  {
   "id": "p142",
@@ -2409,10 +2550,11 @@ window.PYTHON_QUESTIONS=[
    "10",
    "TypeError"
   ],
-  "explain": "属性と添字で取得できる。",
+  "explain": "namedtupleのPはx,yという名前付きのタプル型です。p.xは2、p[1]は5なので加算結果は7です。名前と添字のどちらも使えますが、通常は意味の伝わる名前を使うと読みやすいです。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from collections import namedtuple\nP = namedtuple('P', 'x y')\np = P(2, 5)\nprint(p.x + p[1])"
  },
  {
   "id": "p143",
@@ -2426,10 +2568,11 @@ window.PYTHON_QUESTIONS=[
    "[('a', 1), ('b', 1)]",
    "Error"
   ],
-  "explain": "連続した同じキーをまとめる。",
+  "explain": "groupby('aba')は同じ文字aが離れているため、a,b,aの3グループを作ります。全体のaの出現回数を2として集計する機能ではありません。全体の頻度はCounterが適切です。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from itertools import groupby\nprint([(k, len(list(g))) for k,g in groupby('aba')])"
  },
  {
   "id": "p144",
@@ -2443,10 +2586,11 @@ window.PYTHON_QUESTIONS=[
    "9",
    "2"
   ],
-  "explain": "順序を区別する2要素の順列。",
+  "explain": "permutations('abc',2)は順番を区別して2個選ぶのでab,ac,ba,bc,ca,cbの6件です。combinationsならab,ac,bcの3件になります。結果件数が急増するため大規模入力に注意します。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from itertools import permutations\nprint(len(list(permutations('abc', 2))))"
  },
  {
   "id": "p145",
@@ -2460,10 +2604,11 @@ window.PYTHON_QUESTIONS=[
    "無限ループ",
    "TypeError"
   ],
-  "explain": "zipは短い側で終了する。",
+  "explain": "repeat('x')はxを無限に繰り返しますが、zipは短い側の[1,2]が尽きると終了します。そのため(1,'x'),(2,'x')の2件です。固定値を他の系列と組み合わせるときに便利です。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from itertools import repeat\nprint(list(zip([1, 2], repeat('x'))))"
  },
  {
   "id": "p146",
@@ -2477,10 +2622,11 @@ window.PYTHON_QUESTIONS=[
    "[2, 5]",
    "[10, 2, 3]"
   ],
-  "explain": "initialから累積する。",
+  "explain": "accumulateのinitial=10は累積の開始値も最初の結果に含めます。10、10+2=12、12+3=15と進むため[10,12,15]です。初期残高からの推移などに使えます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from itertools import accumulate\nprint(list(accumulate([2, 3], initial=10)))"
  },
  {
   "id": "p147",
@@ -2494,10 +2640,11 @@ window.PYTHON_QUESTIONS=[
    "1 2",
    "0 3"
   ],
-  "explain": "leftは同値の左、rightは右の挿入位置。",
+  "explain": "bisectはソート済みのリストに対する挿入位置を二分探索で求めます。2の左端がインデックス1、右端の直後が3です。検索は効率的ですがリストへの実際の挿入は要素移動が必要になります。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from bisect import bisect_left, bisect_right\na = [1, 2, 2, 3]\nprint(bisect_left(a, 2), bisect_right(a, 2))"
  },
  {
   "id": "p148",
@@ -2511,10 +2658,11 @@ window.PYTHON_QUESTIONS=[
    "13",
    "TypeError"
   ],
-  "explain": "最初の引数を10で固定する。",
+  "explain": "partialは関数の一部の引数をあらかじめ固定した呼び出し可能オブジェクトを作ります。partial(f,10)ではa=10が固定され、g(3)でb=3が入り10-3=7です。設定済みコールバックに便利です。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from functools import partial\ndef f(a,b): return a-b\ng = partial(f, 10)\nprint(g(3))"
  },
  {
   "id": "p149",
@@ -2528,10 +2676,11 @@ window.PYTHON_QUESTIONS=[
    "10",
    "1"
   ],
-  "explain": "累積結果と次の要素で演算する。",
+  "explain": "reduceは前の計算結果と次の要素を順に関数へ渡します。初期値1から1*2=2、2*3=6、6*4=24です。積ならmath.prod、和ならsumのほうが明確な場合があります。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from functools import reduce\nprint(reduce(lambda a,b: a*b, [2,3,4], 1))"
  },
  {
   "id": "p150",
@@ -2545,10 +2694,11 @@ window.PYTHON_QUESTIONS=[
    "('a', 'c')",
    "c"
   ],
-  "explain": "複数指定ではタプルを返す。",
+  "explain": "itemgetter(2,0)は指定した複数の添字を順番に取得する関数を作ります。['a','b','c']の2番はc、0番はaなので('c','a')です。行データから複数列を取り出したり、複数キーでソートしたりできます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from operator import itemgetter\nprint(itemgetter(2, 0)(['a','b','c']))"
  },
  {
   "id": "p151",
@@ -2562,10 +2712,11 @@ window.PYTHON_QUESTIONS=[
    "general value",
    "出力なし"
   ],
-  "explain": "最初に一致したexceptが実行される。",
+  "explain": "ValueErrorはExceptionのサブクラスです。exceptは上から評価し最初に一致したものだけ実行されるため、先にExceptionが捕まえてgeneralと表示します。個別例外を先、広い例外を後に置きます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "try:\n    int('x')\nexcept Exception:\n    print('general')\nexcept ValueError:\n    print('value')"
  },
  {
   "id": "p152",
@@ -2579,10 +2730,11 @@ window.PYTHON_QUESTIONS=[
    "None",
    "RuntimeError"
   ],
-  "explain": "finallyのreturnが先のreturnを上書きする。実務では避ける。",
+  "explain": "tryのreturn 1が評価された後でもfinallyが実行されます。finallyのreturn 2が保留中のreturnを上書きするため2です。例外まで隠す可能性があり、実務ではfinallyからreturnしない方が安全です。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "def f():\n    try:\n        return 1\n    finally:\n        return 2\nprint(f())"
  },
  {
   "id": "p153",
@@ -2596,10 +2748,11 @@ window.PYTHON_QUESTIONS=[
    "return",
    "pass"
   ],
-  "explain": "引数なしのraiseで処理中の例外を再送出。",
+  "explain": "except内の引数なしraiseは現在処理中の例外を再送出します。エラーをログに記録した後、呼び出し元へ伝える用途に使えます。raise eとの違いとして元のトレースバックを保持する点が重要です。",
   "prompt": "空欄を埋めて例外を再送出する。",
   "kind": "fill",
-  "alts": []
+  "alts": [],
+  "example": "try:\n    raise ValueError('bad')\nexcept ValueError:\n    raise"
  },
  {
   "id": "p154",
@@ -2613,10 +2766,11 @@ window.PYTHON_QUESTIONS=[
    "open\nclose\n5",
    "open\n5"
   ],
-  "explain": "yield前は入場時、finallyは退出時に実行。",
+  "explain": "with開始時にyieldまで進みopenを表示し、yieldした5をxへ渡します。with本体が終わるとジェネレータが再開しfinallyでcloseを表示します。例外時も資源を解放できる構成です。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from contextlib import contextmanager\n@contextmanager\ndef cm():\n    print('open')\n    try:\n        yield 5\n    finally:\n        print('close')\nwith cm() as x:\n    print(x)"
  },
  {
   "id": "p155",
@@ -2630,10 +2784,11 @@ window.PYTHON_QUESTIONS=[
    "True",
    "None"
   ],
-  "explain": "__exit__が真を返すと例外を抑制する。",
+  "explain": "withの本体で例外が発生すると__exit__へ例外情報が渡されます。__exit__が真を返すと例外が抑制され、後のprint('done')まで進みます。予期しないエラーを隠さないよう、抑制は意図的に使います。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "class C:\n    def __enter__(self): return self\n    def __exit__(self, *args): return True\nwith C():\n    raise ValueError()\nprint('done')"
  },
  {
   "id": "p156",
@@ -2647,10 +2802,11 @@ window.PYTHON_QUESTIONS=[
    "other",
    "SyntaxError"
   ],
-  "explain": "ガードが偽なら次のcaseへ。",
+  "explain": "最初のcaseは構造には一致しますが、ガードn>5がFalseなので実行されません。次のcaseは同じ構造に一致し3を表示します。ガードはパターン一致後に追加条件を評価する仕組みです。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "x = ('ok', 3)\nmatch x:\n    case ('ok', n) if n > 5: print('large')\n    case ('ok', n): print(n)\n    case _: print('other')"
  },
  {
   "id": "p157",
@@ -2664,10 +2820,11 @@ window.PYTHON_QUESTIONS=[
    "A",
    "KeyError"
   ],
-  "explain": "辞書パターンは余分なキーを許容する。",
+  "explain": "辞書パターンは指定したキーと値の形を確認します。{'id':n}はidキーがあれば余分なnameキーを許容し、7をnに束縛します。厳密にキー数を制限するには追加条件が必要です。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "data = {'id': 7, 'name': 'A'}\nmatch data:\n    case {'id': n}: print(n)\n    case _: print('no')"
  },
  {
   "id": "p158",
@@ -2681,10 +2838,11 @@ window.PYTHON_QUESTIONS=[
    "[3]",
    "TypeError"
   ],
-  "explain": "yield fromは要素の反復を委譲する。",
+  "explain": "yield fromは別のイテラブルやジェネレータへ反復を委譲します。[1,2]から1、2を順に返し、その後yield 3で3を返すのでlistは[1,2,3]です。複数の反復処理を組み合わせるのに向きます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "def f():\n    yield from [1, 2]\n    yield 3\nprint(list(f()))"
  },
  {
   "id": "p159",
@@ -2698,10 +2856,11 @@ window.PYTHON_QUESTIONS=[
    "2 [4] []",
    "0 [2, 4] [2, 4]"
   ],
-  "explain": "消費済みのジェネレータは再利用できない。",
+  "explain": "printの引数は左から評価されます。next(g)で0を消費し、次のlist(g)が残り2,4を消費します。最後のlist(g)には残りがないため[]です。複数回必要なら結果を保存する設計にしましょう。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "g = (x*2 for x in range(3))\nprint(next(g), list(g), list(g))"
  },
  {
   "id": "p160",
@@ -2715,10 +2874,11 @@ window.PYTHON_QUESTIONS=[
    "[(2, 'a'), (2, 'b')]",
    "['a', 'b']"
   ],
-  "explain": "startは番号の開始値。",
+  "explain": "enumerateは要素に連番を付けるイテレータです。start=2なら最初の番号が2、次が3になります。リストのインデックス自体が変わるわけではありません。CSVのヘッダを考慮した行番号付けに使えます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "print(list(enumerate(['a','b'], start=2)))"
  },
  {
   "id": "p161",
@@ -2732,10 +2892,11 @@ window.PYTHON_QUESTIONS=[
    "[(1, 2)]",
    "TypeError"
   ],
-  "explain": "*で引数展開し、zipで転置する。",
+  "explain": "*pairsは2個のタプルをzipの個別引数に展開します。zip((1,'a'),(2,'b'))は同じ位置の値を集めるので(1,2)と('a','b')になります。行と列を転置する考え方です。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "pairs = [(1,'a'),(2,'b')]\nprint(list(zip(*pairs)))"
  },
  {
   "id": "p162",
@@ -2749,10 +2910,11 @@ window.PYTHON_QUESTIONS=[
    "{0: 0, 1: 1, 0: 2, 1: 3}",
    "Error"
   ],
-  "explain": "同じキーの値は後の代入で上書きされる。",
+  "explain": "range(4)の各xについてx%2をキーにします。0と2はキー0、1と3はキー1を共有するため後の値が上書きします。最終的に{0:2,1:3}です。重複キーを保持したいなら値をリストにまとめます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "print({x % 2: x for x in range(4)})"
  },
  {
   "id": "p163",
@@ -2766,10 +2928,11 @@ window.PYTHON_QUESTIONS=[
    "[[3], [2]]",
    "Error"
   ],
-  "explain": "浅いコピーは内側のリストを共有する。",
+  "explain": "a.copy()は外側だけをコピーするのでb[0]はa[0]と同じリストです。b[0].append(3)は共有する内部リストを変え、aにも3が見えます。b[0]=別リストとする場合は外側の要素の置換なので挙動が違います。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "a = [[1], [2]]\nb = a.copy()\nb[0].append(3)\nprint(a)"
  },
  {
   "id": "p164",
@@ -2783,10 +2946,11 @@ window.PYTHON_QUESTIONS=[
    "[1]",
    "Error"
   ],
-  "explain": "deepcopyはネストした可変要素も複製する。",
+  "explain": "copy.deepcopyは内部の可変オブジェクトも再帰的に複製します。この例ではb[0]がa[0]と独立しているため、bに2を追加してもaは[[1]]のままです。必要な範囲だけコピーする方が効率的な場合もあります。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import copy\na = [[1]]\nb = copy.deepcopy(a)\nb[0].append(2)\nprint(a)"
  },
  {
   "id": "p165",
@@ -2800,10 +2964,11 @@ window.PYTHON_QUESTIONS=[
    "9",
    "TypeError"
   ],
-  "explain": "**はキー名に対応する引数へ展開する。",
+  "explain": "**は辞書のキーをキーワード引数名として展開します。f(**{'b':2,'a':7})はf(b=2,a=7)と同じなのでa-b=5です。辞書の順番ではなく引数名で対応し、未知のキー等はTypeErrorになります。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "def f(a,b): return a-b\nprint(f(**{'b':2,'a':7}))"
  },
  {
   "id": "p166",
@@ -2817,10 +2982,11 @@ window.PYTHON_QUESTIONS=[
    "a",
    "出力なし"
   ],
-  "explain": "適用は下から上へ。a(b(f))と同等。",
+  "explain": "複数のデコレータは定義された関数に近い下側から適用されます。@a @b はf=a(b(f))と同じなのでbのprint、次にaのprintが実行されます。ラップされた関数の呼び出し順と定義時の適用順は区別しましょう。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "def a(f):\n    print('a')\n    return f\ndef b(f):\n    print('b')\n    return f\n@a\n@b\ndef f(): pass"
  },
  {
   "id": "p167",
@@ -2834,10 +3000,11 @@ window.PYTHON_QUESTIONS=[
    "3",
    "AttributeError"
   ],
-  "explain": "このMROではBがCより先。",
+  "explain": "MROは多重継承で属性やメソッドを探す順序です。D(B,C)の場合はD→B→C→A→objectとなるため最初に見つかるB.xの2を返します。D.mro()で実際の順序を確認できます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "class A: x = 1\nclass B(A): x = 2\nclass C(A): x = 3\nclass D(B,C): pass\nprint(D().x)"
  },
  {
   "id": "p168",
@@ -2851,10 +3018,11 @@ window.PYTHON_QUESTIONS=[
    "BACA",
    "CA"
   ],
-  "explain": "superはMRO上の次のクラスを参照する。",
+  "explain": "super()は固定の親クラスではなくMRO上の次のクラスへ処理を渡します。DではB.f→C.f→A.fの順に呼ばれ、文字列を連結してBCAになります。協調的な多重継承では各クラスがsuperを適切に呼ぶ必要があります。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "class A:\n    def f(self): return 'A'\nclass B(A):\n    def f(self): return 'B'+super().f()\nclass C(A):\n    def f(self): return 'C'+super().f()\nclass D(B,C): pass\nprint(D().f())"
  },
  {
   "id": "p169",
@@ -2868,10 +3036,11 @@ window.PYTHON_QUESTIONS=[
    "None",
    "AttributeError"
   ],
-  "explain": "クラスの可変属性はインスタンス間で共有される。",
+  "explain": "values=[]はクラスの定義時に作られる共有リストです。a.values.append(1)はインスタンス属性の新規代入ではなく共有リストの変更なのでbからも[1]が見えます。個別のリストは__init__でself.values=[]と作りましょう。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "class A:\n    values = []\na = A(); b = A()\na.values.append(1)\nprint(b.values)"
  },
  {
   "id": "p170",
@@ -2885,10 +3054,11 @@ window.PYTHON_QUESTIONS=[
    "1 1",
    "2 1"
   ],
-  "explain": "インスタンス属性でクラス属性を隠す。",
+  "explain": "a.x=2はaにインスタンス属性を作ります。A.xの1は変更されず、a.xは自身の2を優先して参照します。クラス属性をデフォルト値として利用する場合と、インスタンスの状態を保持する場合を区別します。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "class A: x = 1\na = A(); a.x = 2\nprint(A.x, a.x)"
  },
  {
   "id": "p171",
@@ -2902,10 +3072,11 @@ window.PYTHON_QUESTIONS=[
    "cls",
    "TypeError"
   ],
-  "explain": "clsには呼び出したクラスが渡される。",
+  "explain": "classmethodは呼び出したクラスをclsで受け取るのでB.make()のclsはBです。return cls()でBのインスタンスが作られ、型名Bが表示されます。継承先でも機能するファクトリメソッドを実装できます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "class A:\n    @classmethod\n    def make(cls): return cls()\nclass B(A): pass\nprint(type(B.make()).__name__)"
  },
  {
   "id": "p172",
@@ -2919,10 +3090,11 @@ window.PYTHON_QUESTIONS=[
    "TypeError",
    "正常終了"
   ],
-  "explain": "setterのないpropertyは代入できない。",
+  "explain": "@propertyでgetterだけを定義すると読み取り専用の属性になります。a.x=2は対応するsetterがないためAttributeErrorです。値の代入を許すなら@x.setterで検証処理と内部属性への保存を実装します。",
   "prompt": "どの例外が発生する？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "class A:\n    @property\n    def x(self): return 1\na = A()\na.x = 2"
  },
  {
   "id": "p173",
@@ -2936,10 +3108,11 @@ window.PYTHON_QUESTIONS=[
    "None",
    "Error"
   ],
-  "explain": "インスタンスごとに新しいリストが作られる。",
+  "explain": "field(default_factory=list)はインスタンスの生成ごとにlist()を呼び、新しい空リストを作ります。a.xsへ1を追加してもb.xsは独立しているので[]です。可変デフォルトを共有しないための標準的な書き方です。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from dataclasses import dataclass, field\n@dataclass\nclass A:\n    xs: list = field(default_factory=list)\na=A(); b=A(); a.xs.append(1)\nprint(b.xs)"
  },
  {
   "id": "p174",
@@ -2953,10 +3126,11 @@ window.PYTHON_QUESTIONS=[
    "None",
    "TypeError"
   ],
-  "explain": "既定でフィールド値による等価比較が生成される。",
+  "explain": "dataclassは既定で同じクラスのフィールド値を比較する__eq__を生成します。A(1)とA(1)は別インスタンスでも値が一致するためTrueです。isで同一性を確認するとFalseになります。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from dataclasses import dataclass\n@dataclass\nclass A:\n    x: int\nprint(A(1) == A(1))"
  },
  {
   "id": "p175",
@@ -2970,10 +3144,11 @@ window.PYTHON_QUESTIONS=[
    "S [S]",
    "R [R]"
   ],
-  "explain": "print(a)はstr、リスト内の表現はrepr。",
+  "explain": "print(a)は通常__str__を使うのでSです。一方リストの表示は各要素の__repr__を使い[R]になります。__str__は利用者向け、__repr__は開発者向けの情報を意識して実装します。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "class A:\n    def __repr__(self): return 'R'\n    def __str__(self): return 'S'\na=A()\nprint(a, [a])"
  },
  {
   "id": "p176",
@@ -2987,10 +3162,11 @@ window.PYTHON_QUESTIONS=[
    "Noneのみ",
    "intとstr"
   ],
-  "explain": "Optional[int]はintまたはNone。省略可能な引数という意味とは異なる。",
+  "explain": "Optional[int]はintまたはNoneを表し、int | Noneと同じです。引数を省略できるかどうかはデフォルト値で別に決まります。def f(x: int | None)ではxは必須ですが、Noneを渡せます。省略可能にするなら= Noneを追加します。",
   "prompt": "Optional[int]と等価なPython 3.10以降の型表記は？",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "def f(x: int | None = None) -> int:\n    return 0 if x is None else x\nprint(f())"
  },
  {
   "id": "p177",
@@ -3004,10 +3180,11 @@ window.PYTHON_QUESTIONS=[
    "TypeVar[int]",
    "Any('T')"
   ],
-  "explain": "型変数で引数と戻り値の型の関係を表せる。",
+  "explain": "TypeVarは複数の型を許しつつ、引数と戻り値の型の関係を表します。T=TypeVar('T')としてdef first(xs:list[T])->Tと書けば、list[int]ならint、list[str]ならstrと推論できます。Anyではこの対応関係が失われます。",
   "prompt": "typingからTypeVarをimport済み。型変数Tを作る式は？",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "from typing import TypeVar\nT = TypeVar('T')\ndef first(xs: list[T]) -> T:\n    return xs[0]\nprint(first([10, 20]))  # 10\nprint(first(['a', 'b']))  # a"
  },
  {
   "id": "p178",
@@ -3021,10 +3198,19 @@ window.PYTHON_QUESTIONS=[
    "Callable[str, int]",
    "Callable[[], int]"
   ],
-  "explain": "Callableの第一要素は引数型リスト、第二要素は戻り値型。",
+  "explain": "Callableは呼び出せるものの型を表します。Callable[[int], str]の内側[int]は渡される関数が受け取る引数の型、strはその関数の戻り値型です。execute(func: Callable[[int], str]) -> strなら最後の-> strはexecute自身の戻り値です。funcを渡すときは関数名だけ、func(10)と書くとその関数を実行します。",
   "prompt": "intを1つ受け取りstrを返す関数の型ヒントは？",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "from collections.abc import Callable\n\ndef to_text(x: int) -> str:\n    return str(x * 2)\n\ndef execute(func: Callable[[int], str]) -> str:\n    return func(10)\n\nprint(execute(to_text))  # 20\n# func = to_text → func(10) → to_text(10) → '20'",
+  "flow": [
+   "Callable[[int], str] → 渡す関数の型",
+   "[int] → to_text の引数",
+   "str → to_text の戻り値",
+   "execute(to_text) → func = to_text",
+   "func(10) → to_text(10) → '20'",
+   "最後の -> str → execute 自身の戻り値"
+  ]
  },
  {
   "id": "p179",
@@ -3038,10 +3224,11 @@ window.PYTHON_QUESTIONS=[
    "<b>",
    "a"
   ],
-  "explain": "*は可能な限り長く一致する。",
+  "explain": "正規表現.*は任意の文字を0回以上、可能な限り長く一致させる貪欲な量指定子です。<a><b>では最初の<から最後の>まで一致します。タグ単位で取りたい場合は最短一致やより限定したパターンを使います。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import re\nprint(re.search(r'<.*>', '<a><b>').group())"
  },
  {
   "id": "p180",
@@ -3055,10 +3242,11 @@ window.PYTHON_QUESTIONS=[
    "['a', 'b']",
    "[]"
   ],
-  "explain": "*?は最短一致。",
+  "explain": ".*?は一致可能な範囲のうち短い方から試す最短一致です。<.*?>は<a>で一度止まり、findallが次の<b>を見つけます。任意のHTMLの解析には正規表現よりHTMLパーサが適しています。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import re\nprint(re.findall(r'<.*?>', '<a><b>'))"
  },
  {
   "id": "p181",
@@ -3072,10 +3260,11 @@ window.PYTHON_QUESTIONS=[
    "12",
    "None"
   ],
-  "explain": "文字列全体が一致する必要がある。",
+  "explain": "re.fullmatchは文字列全体がパターンに一致した場合だけMatchを返します。12aには数字以外のaが含まれるためNoneとなりbool(None)はFalseです。入力欄の形式検証にsearchより適した場合があります。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import re\nprint(bool(re.fullmatch(r'\\d+', '12a')))"
  },
  {
   "id": "p182",
@@ -3089,10 +3278,11 @@ window.PYTHON_QUESTIONS=[
    "['12', 'A', '3', 'B']",
    "[]"
   ],
-  "explain": "複数の捕捉グループがあるとタプルを返す。",
+  "explain": "findallで捕捉グループが2つあると、一致ごとに各グループの値をタプルにします。12-Aは('12','A')、3-Bは('3','B')です。グループなしの場合は一致全体を文字列で返します。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import re\nprint(re.findall(r'(\\d+)-([A-Z])','12-A 3-B'))"
  },
  {
   "id": "p183",
@@ -3106,10 +3296,11 @@ window.PYTHON_QUESTIONS=[
    "6 8",
    "TypeError"
   ],
-  "explain": "置換に関数を渡すとMatchオブジェクトが引数になる。",
+  "explain": "re.subの置換引数に関数を渡すと一致ごとにMatchが渡されます。m.group()で数字を取り出しintへ変換、2倍してstrへ戻すので3→6、4→8となります。単純な固定文字への置換より柔軟です。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import re\nprint(re.sub(r'\\d+', lambda m: str(int(m.group())*2), 'a3b4'))"
  },
  {
   "id": "p184",
@@ -3123,10 +3314,11 @@ window.PYTHON_QUESTIONS=[
    "['a', 'b=c']",
    "('a=b', '=', 'c')"
   ],
-  "explain": "最初の区切り文字の前、区切り、後を返す。",
+  "explain": "partitionは最初の区切り文字の前、区切り文字自身、後の3要素のタプルを返します。a=b=cなら('a','=','b=c')です。区切りがなければ(元文字列,'','')となり、常に3要素を受け取れます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "print('a=b=c'.partition('='))"
  },
  {
   "id": "p185",
@@ -3140,10 +3332,11 @@ window.PYTHON_QUESTIONS=[
    "['a,b', 'c']",
    "['a']"
   ],
-  "explain": "分割回数を1回に制限する。",
+  "explain": "split(',',1)では最初のカンマ1個だけを区切りに使うためaとb,cが残ります。CSVの引用符を理解して分割する機能ではないので、CSV処理はcsvモジュールを使います。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "print('a,b,c'.split(',',1))"
  },
  {
   "id": "p186",
@@ -3157,10 +3350,11 @@ window.PYTHON_QUESTIONS=[
    "3.14159",
    "3.15"
   ],
-  "explain": "小数点以下2桁に丸めて表示。",
+  "explain": "{値:.2f}は数値を小数点以下2桁で文字列に整形します。3.14159は3.14と表示されます。元の浮動小数点値は変わりません。数値の丸めと表示形式の指定を区別しましょう。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "print(f'{3.14159:.2f}')"
  },
  {
   "id": "p187",
@@ -3174,10 +3368,11 @@ window.PYTHON_QUESTIONS=[
    "a1",
    "Error"
   ],
-  "explain": "互換正規化で全角英数字等が半角になる。",
+  "explain": "NFKCは互換正規化で全角Ａと１を半角Aと1へ変換します。文字入力の揺れを揃えられますが、丸数字なども変換するため原文保持が必要なデータでは別の検索用値として管理する方法があります。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import unicodedata\nprint(unicodedata.normalize('NFKC', 'Ａ１'))"
  },
  {
   "id": "p188",
@@ -3191,10 +3386,11 @@ window.PYTHON_QUESTIONS=[
    "2026-12-20 2026-12-20",
    "Error"
   ],
-  "explain": "dateは不変。replaceは新しい値を返す。",
+  "explain": "dateはイミュータブルなためreplace(day=1)は新しい日付を返し、x自身は12月20日のままです。月初日を求めるときに便利です。存在しない日付に置換するとValueErrorになります。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from datetime import date\nx=date(2026,12,20)\nprint(x.replace(day=1), x)"
  },
  {
   "id": "p189",
@@ -3208,10 +3404,11 @@ window.PYTHON_QUESTIONS=[
    "1 90000",
    "25 0"
   ],
-  "explain": "secondsは日未満の秒数。総秒数はtotal_seconds。",
+  "explain": "timedelta(hours=25)は1日と1時間に正規化されます。daysは1、secondsは日未満の3600秒です。総秒数が必要ならtotal_secondsで90000を取得します。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from datetime import timedelta\nt=timedelta(hours=25)\nprint(t.days,t.seconds)"
  },
  {
   "id": "p190",
@@ -3225,10 +3422,11 @@ window.PYTHON_QUESTIONS=[
    "2024-02-30",
    "2024-02-29"
   ],
-  "explain": "2024年はうるう年。",
+  "explain": "2024年はうるう年なので2月29日があります。2月28日に1日足すと29日、さらに1日足すと3月1日です。月の日数を手計算せずdatetimeで日付を加算すると境界条件を正しく扱えます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from datetime import date,timedelta\nprint(date(2024,2,28)+timedelta(days=2))"
  },
  {
   "id": "p191",
@@ -3242,10 +3440,11 @@ window.PYTHON_QUESTIONS=[
    "default=True",
    "action='append'"
   ],
-  "explain": "フラグ指定時True、未指定時Falseが既定。",
+  "explain": "argparseのaction='store_true'はオプションを指定したかどうかをTrue/Falseで管理します。--verbose trueのような値は不要で、--verboseだけを指定します。既定では未指定時Falseです。",
   "prompt": "--verboseを値なしで指定するオプションの設定は？",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "import argparse\np = argparse.ArgumentParser()\np.add_argument('--verbose', action='store_true')\nprint(p.parse_args(['--verbose']).verbose)"
  },
  {
   "id": "p192",
@@ -3259,10 +3458,11 @@ window.PYTHON_QUESTIONS=[
    "text=True",
    "capture_output=True"
   ],
-  "explain": "check=Trueなら非ゼロ終了コードでCalledProcessError。",
+  "explain": "subprocess.run(...,check=True)は外部プログラムが非ゼロの終了コードを返すとCalledProcessErrorを送出します。コマンドが起動できない場合やタイムアウトも別の例外になるため、適切に処理します。",
   "prompt": "subprocess.runで失敗時に例外を出す指定は？",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "import subprocess\nimport sys\ntry:\n    subprocess.run([sys.executable, '-c', 'raise SystemExit(1)'], check=True)\nexcept subprocess.CalledProcessError as e:\n    print(e.returncode)  # 1"
  },
  {
   "id": "p193",
@@ -3276,10 +3476,11 @@ window.PYTHON_QUESTIONS=[
    ".gz a",
    "tar.gz a.tar"
   ],
-  "explain": "suffixは最後の拡張子、stemは最後の拡張子を除く名前。",
+  "explain": "suffixは最後の拡張子だけを返すため.gzです。stemは最後の.gzだけを除いたa.tarです。複合拡張子を全部取得するならsuffixesを使います。拡張子だけでファイルの安全性を判断しないようにします。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from pathlib import PurePosixPath\np=PurePosixPath('/tmp/a.tar.gz')\nprint(p.suffix,p.stem)"
  },
  {
   "id": "p194",
@@ -3293,10 +3494,11 @@ window.PYTHON_QUESTIONS=[
    "['tar.gz']",
    "'.tar.gz'"
   ],
-  "explain": "suffixesは拡張子一覧。",
+  "explain": "suffixesはa.tar.gzの拡張子部分を一覧にして['.tar','.gz']を返します。suffixは最後の.gzだけです。複数の拡張子を持つアーカイブを判定する用途で違いが役立ちます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from pathlib import PurePosixPath\nprint(PurePosixPath('a.tar.gz').suffixes)"
  },
  {
   "id": "p195",
@@ -3310,10 +3512,11 @@ window.PYTHON_QUESTIONS=[
    "'r'",
    "'x'"
   ],
-  "explain": "aは既存内容を残し末尾に書くモード。",
+  "explain": "'a'モードは既存内容を維持して末尾に書き込みます。writeには必要に応じて改行を含めます。'w'モードは既存内容を消すため、ログや追記用途で取り違えないようにします。",
   "prompt": "openの追記モードは？",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "with open('log.txt', 'a', encoding='utf-8') as f:\n    f.write('new line\\n')"
  },
  {
   "id": "p196",
@@ -3327,10 +3530,11 @@ window.PYTHON_QUESTIONS=[
    "['a']",
    "TypeError"
   ],
-  "explain": "JSONのオブジェクトキーは文字列。",
+  "explain": "JSONのオブジェクトのキーは文字列です。Pythonの辞書{1:'a'}をdumpsするとキー1は文字列化され、loadsしても整数には自動で戻らないため{'1':'a'}になります。往復で型が変わることに注意します。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import json\nprint(json.loads(json.dumps({1:'a'})))"
  },
  {
   "id": "p197",
@@ -3344,10 +3548,11 @@ window.PYTHON_QUESTIONS=[
    "sort_keys=True",
    "default=str"
   ],
-  "explain": "ensure_ascii=Falseで非ASCII文字をそのまま出力できる。",
+  "explain": "json.dumps(...,ensure_ascii=False)にすると日本語などを\\u形式へエスケープせず、そのままの文字で出力できます。ファイル保存時はencoding='utf-8'も指定しましょう。既定のエスケープ形式も正しいJSONです。",
   "prompt": "json.dumpsで日本語をUnicodeエスケープしない指定は？",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "import json\nprint(json.dumps({'name': '田中'}, ensure_ascii=False))"
  },
  {
   "id": "p198",
@@ -3361,10 +3566,11 @@ window.PYTHON_QUESTIONS=[
    "{'port': 5432}",
    "Error"
   ],
-  "explain": "tomllib.loadsはTOML文字列を解析する（Python 3.11以降）。",
+  "explain": "tomllibはPython 3.11以降の標準ライブラリで、TOML設定をPythonの辞書として読み込みます。loadsは文字列を受け取り、port = 5432は整数5432になります。tomllibは読み込み専用で書き出し機能はありません。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import tomllib\nprint(tomllib.loads('port = 5432')['port'])"
  },
  {
   "id": "p199",
@@ -3378,10 +3584,11 @@ window.PYTHON_QUESTIONS=[
    "'w'",
    "'a'"
   ],
-  "explain": "tomllib.loadはバイナリファイルオブジェクトを受け取る。",
+  "explain": "tomllib.loadはバイナリモードで開いたファイルを受け取ります。open(...,'rb')で読み込むとtomllibがUTF-8のデコードを扱います。文字列を既に持っている場合はtomllib.loadsを使います。",
   "prompt": "tomllib.load用にopenするモードは？",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "import tomllib\nwith open('settings.toml', 'rb') as f:\n    config = tomllib.load(f)"
  },
  {
   "id": "p200",
@@ -3395,10 +3602,11 @@ window.PYTHON_QUESTIONS=[
    "['a,b,c,d']",
    "Error"
   ],
-  "explain": "引用符内のカンマはフィールド区切りにならない。",
+  "explain": "CSVでは引用符で囲まれたフィールド内のカンマは区切りとして扱いません。csv.readerはa、b,c、dの3列として解析します。split(',')では4列と誤認するため、実務のCSVは専用モジュールで扱いましょう。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import csv\nprint(next(csv.reader(['a,\"b,c\",d'])))"
  },
  {
   "id": "p201",
@@ -3412,15 +3620,16 @@ window.PYTHON_QUESTIONS=[
    "a+b+c",
    "a%20b%2Bc"
   ],
-  "explain": "空白は+、元の+は%2Bに変換される。",
+  "explain": "quote_plusは空白を+へ変換し、元から存在する+を%2Bへエンコードします。a b+cはa+b%2Bcになります。フォーム形式のクエリパラメータで使い、パス用のquoteと区別します。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from urllib.parse import quote_plus\nprint(quote_plus('a b+c'))"
  },
  {
   "id": "p202",
   "chapter": 14,
-  "title": "URLのunquote",
+  "title": "URLのunquote_plus",
   "code": "from urllib.parse import unquote_plus\nprint(unquote_plus('a+b%2Bc'))",
   "answer": "a b+c",
   "choices": [
@@ -3429,10 +3638,11 @@ window.PYTHON_QUESTIONS=[
    "a b c",
    "a%20b+c"
   ],
-  "explain": "+を空白へ、%エンコードを元に戻す。",
+  "explain": "unquote_plusは+を空白にし、%2Bなどのパーセントエンコードを元の文字へ戻します。a+b%2Bcはa b+cになります。unquoteは+を空白に変えないので用途に応じて選びます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from urllib.parse import unquote_plus\nprint(unquote_plus('a+b%2Bc'))"
  },
  {
   "id": "p203",
@@ -3446,10 +3656,11 @@ window.PYTHON_QUESTIONS=[
    "{'a': [1, 2]}",
    "['1', '2']"
   ],
-  "explain": "同じキーの値をリストでまとめる。",
+  "explain": "parse_qsは同じキーが複数回出るクエリを値のリストとして扱います。a=1&a=2は{'a':['1','2']}です。DjangoのQueryDict.getlistに近い考え方で複数選択フォームに便利です。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from urllib.parse import parse_qs\nprint(parse_qs('a=1&a=2'))"
  },
  {
   "id": "p204",
@@ -3463,10 +3674,11 @@ window.PYTHON_QUESTIONS=[
    "0",
    "None"
   ],
-  "explain": "call_countは総呼び出し回数。",
+  "explain": "Mockは呼び出されるごとに履歴を保存します。m(1)とm(2)でcall_countは2です。具体的な引数はcall_args_list、最後の呼び出しはcall_argsで確認できます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from unittest.mock import Mock\nm=Mock()\nm(1);m(2)\nprint(m.call_count)"
  },
  {
   "id": "p205",
@@ -3480,10 +3692,11 @@ window.PYTHON_QUESTIONS=[
    "10 10",
    "Error"
   ],
-  "explain": "反復可能なside_effectから順に値を返す。",
+  "explain": "Mock(side_effect=[10,20])では呼び出すたびに順に10、20が返ります。printの引数は左から評価されるので10 20です。再試行など複数回で結果が変わる処理をテストできます。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "from unittest.mock import Mock\nm=Mock(side_effect=[10,20])\nprint(m(),m())"
  },
  {
   "id": "p206",
@@ -3497,10 +3710,11 @@ window.PYTHON_QUESTIONS=[
    "常にbuiltins",
    "クラス名のみ"
   ],
-  "explain": "patchは実際に名前を参照する名前空間で置き換える。",
+  "explain": "viewsがfrom services import sendとして読み込んだ名前はviewsの名前空間に存在します。そのためviews.sendをpatchするのが原則です。定義元だけを変更しても利用側が既に保持する参照は置き換わらない場合があります。",
   "prompt": "from services import sendをviews.pyで使用する場合、原則どこをpatchする？",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "# views.py: from services import send\nfrom unittest.mock import patch\n# views モジュールが存在する環境で使用\nwith patch('views.send') as mock_send:\n    pass"
  },
  {
   "id": "p207",
@@ -3514,10 +3728,11 @@ window.PYTHON_QUESTIONS=[
    "assertEqual(1)",
    "assert_called(1)"
   ],
-  "explain": "1回だけ呼ばれ、引数が一致したことも検証。",
+  "explain": "assert_called_once_with(1)はMockが1回だけ、かつ引数1で呼び出されたことを確認します。assert_called_onceは回数だけ、assert_called_withは最後の呼び出し引数を確認します。重要な外部処理の呼び出し仕様をテストできます。",
   "prompt": "Mockが引数1で1回だけ呼ばれたことを確認するメソッドは？",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "from unittest.mock import Mock\nm = Mock()\nm(1)\nm.assert_called_once_with(1)"
  },
  {
   "id": "p208",
@@ -3531,10 +3746,11 @@ window.PYTHON_QUESTIONS=[
    "logger.debug('failed')",
    "logger.setLevel('failed')"
   ],
-  "explain": "例外処理中に使うとトレースバックも記録する。",
+  "explain": "logger.exceptionはexcept内で使うとエラーのメッセージと現在の例外のトレースバックをログに残します。logger.error(...,exc_info=True)に相当します。個人情報や秘密情報をログへ含めないようにしましょう。",
   "prompt": "except内で例外情報をログに出すコードは？",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "import logging\nlogger = logging.getLogger(__name__)\ntry:\n    int('abc')\nexcept ValueError:\n    logger.exception('failed')"
  },
  {
   "id": "p209",
@@ -3548,10 +3764,11 @@ window.PYTHON_QUESTIONS=[
    "256",
    "16"
   ],
-  "explain": "SHA-256は32バイト。16進文字列は64文字。",
+  "explain": "sha256のdigest()は32バイト、hexdigest()はそのバイト列を16進数64文字で表現します。入力が短くても出力長は固定です。ファイルの整合性検証に使えますが、ハッシュ値だけで送信者の真正性は保証できません。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import hashlib\nprint(len(hashlib.sha256(b'abc').hexdigest()))"
  },
  {
   "id": "p210",
@@ -3565,10 +3782,11 @@ window.PYTHON_QUESTIONS=[
    "b'abc'",
    "b'616263'"
   ],
-  "explain": "Base64はバイト列をエンコードする。暗号化ではない。",
+  "explain": "Base64はバイナリを文字で表せる形式へ変換します。b64encode(b'abc')はb'YWJj'というbytesを返し、文字列にするにはdecode('ascii')を使います。誰でも復号できるので秘密の暗号化にはなりません。",
   "prompt": "次のコードの実行結果は？",
   "kind": "output",
-  "alts": []
+  "alts": [],
+  "example": "import base64\nprint(base64.b64encode(b'abc'))"
  },
  {
   "id": "p211",
@@ -3582,10 +3800,11 @@ window.PYTHON_QUESTIONS=[
    "a is b",
    "hash(a)==hash(b)"
   ],
-  "explain": "compare_digestはタイミング差を利用した攻撃への対策を意図した比較。",
+  "explain": "hmac.compare_digest(a,b)は比較内容による実行時間差を抑えるよう設計されています。受信署名と自分で計算したHMACを比較する場面で使います。秘密鍵の保護と同じ型・適切な署名形式の確認も必要です。",
   "prompt": "HMACの検証で用いる比較関数は？",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "import hmac\nkey = b'example-only'\nexpected = hmac.digest(key, b'data', 'sha256')\nreceived = expected\nprint(hmac.compare_digest(expected, received))"
  },
  {
   "id": "p212",
@@ -3599,10 +3818,11 @@ window.PYTHON_QUESTIONS=[
    "python install requests",
    "python -m requests"
   ],
-  "explain": "選択したPythonのpipを実行できる。",
+  "explain": "python -m pipは、pythonコマンドで選ばれたインタープリタのpipを起動します。複数Pythonや仮想環境がある場合に別のpipへ誤インストールするリスクを減らせます。python -m pip --versionで対象環境を確認できます。",
   "prompt": "特定のPython環境でpipを実行するコマンドは？",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "python -m pip --version\npython -m pip install requests"
  },
  {
   "id": "p213",
@@ -3616,9 +3836,10 @@ window.PYTHON_QUESTIONS=[
    "if len(items) is True:",
    "if items == True:"
   ],
-  "explain": "空のコンテナは偽。",
+  "explain": "空のリストや辞書、文字列などは条件式で偽、空でないものは真として扱われます。if items:で非空を判定できます。items is Trueはリストが真偽値Trueそのものかを調べるため別の意味です。",
   "prompt": "リストが空でないことを判定する推奨表現は？",
   "kind": "knowledge",
-  "alts": []
+  "alts": [],
+  "example": "items = [1, 2]\nif items:\n    print('データあり')"
  }
 ];
